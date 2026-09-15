@@ -1,0 +1,1146 @@
+{
+  "metadata": {
+    "dataset_name": "KrishiAlert Bihar Wheat Production Rules",
+    "file_name": "bihar_wheat_rules_production.json",
+    "version": "1.0.0",
+    "language": "Hindi",
+    "crop": "गेहूं",
+    "state": "बिहार",
+    "district_count": 38,
+    "purpose": "बिहार में गेहूं के लिए बुवाई समय, किस्म, फसल अवस्था, मौसम, खेत की स्थिति और किसान निरीक्षण के आधार पर जोखिम चेतावनी।",
+    "production_status": "Production knowledge base",
+    "important_note": "यह जोखिम चेतावनी प्रणाली है, रोग का स्वतः निदान नहीं। वास्तविक prediction accuracy field validation के बाद ही मापी जाएगी।"
+  },
+  "evidence": {
+    "state_profile": "ICAR Bihar profile: गेहूं क्षेत्र लगभग 2.1 million ha, उत्पादन लगभग 4 million tonnes और औसत productivity लगभग 1.9 tonnes/ha; प्रमुख बाधाओं में कम seed replacement, late sowing, कम mechanization और foliar blight।",
+    "official_zone": "Bihar Agriculture Department: राज्य में 4 agro-climatic zones।",
+    "district_contingency": "ICAR-CRIDA में Bihar के सभी 38 जिलों के district agriculture profiles और wheat contingency strategies उपलब्ध हैं।",
+    "evidence_policy": {
+      "A": "ICAR/सरकारी/विश्वविद्यालय की प्रत्यक्ष सिफारिश",
+      "B": "क्षेत्रीय या जिला contingency evidence",
+      "C": "सामान्य कृषि विज्ञान आधारित starting rule",
+      "D": "भविष्य के verified field data"
+    }
+  },
+  "agro_climatic_zones": {
+    "zone_I": {
+      "name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "districts": [
+        "West Champaran",
+        "East Champaran",
+        "Gopalganj",
+        "Siwan",
+        "Saran",
+        "Sitamarhi",
+        "Sheohar",
+        "Muzaffarpur",
+        "Vaishali",
+        "Madhubani",
+        "Darbhanga",
+        "Samastipur",
+        "Begusarai"
+      ]
+    },
+    "zone_II": {
+      "name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "districts": [
+        "Purnea",
+        "Katihar",
+        "Saharsa",
+        "Supaul",
+        "Madhepura",
+        "Khagaria",
+        "Araria",
+        "Kishanganj"
+      ]
+    },
+    "zone_IIIA": {
+      "name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "districts": [
+        "Sheikhpura",
+        "Munger",
+        "Jamui",
+        "Lakhisarai",
+        "Bhagalpur",
+        "Banka"
+      ]
+    },
+    "zone_IIIB": {
+      "name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "districts": [
+        "Rohtas",
+        "Bhojpur",
+        "Buxar",
+        "Kaimur",
+        "Arwal",
+        "Patna",
+        "Nalanda",
+        "Nawada",
+        "Jehanabad",
+        "Aurangabad",
+        "Gaya"
+      ]
+    }
+  },
+  "district_profiles": {
+    "West Champaran": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "East Champaran": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Gopalganj": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Siwan": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Saran": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Sitamarhi": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Sheohar": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Muzaffarpur": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Vaishali": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Madhubani": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Darbhanga": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Samastipur": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Begusarai": {
+      "agro_climatic_zone": "zone_I",
+      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Purnea": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Katihar": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Saharsa": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Supaul": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Madhepura": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Khagaria": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Araria": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Kishanganj": {
+      "agro_climatic_zone": "zone_II",
+      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Sheikhpura": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Munger": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Jamui": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Lakhisarai": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Bhagalpur": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Banka": {
+      "agro_climatic_zone": "zone_IIIA",
+      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Rohtas": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Bhojpur": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Buxar": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Kaimur": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Arwal": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Patna": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Nalanda": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Nawada": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Jehanabad": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Aurangabad": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    },
+    "Gaya": {
+      "agro_climatic_zone": "zone_IIIB",
+      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
+      "wheat_role": "रबी मौसम की प्रमुख फसल",
+      "documented_systems": [
+        "धान-गेहूं",
+        "मक्का-गेहूं"
+      ],
+      "production_risk_profile": [
+        "देर से बुवाई",
+        "फोलियर ब्लाइट",
+        "ताप तनाव",
+        "सिंचाई/नमी प्रबंधन"
+      ],
+      "district_contingency_available": true,
+      "evidence_level": "B",
+      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
+    }
+  },
+  "crop_model": {
+    "crop_season": "रबी",
+    "normal_sowing_window": "अधिकांश मैदानी बिहार में नवंबर के आसपास; स्थानीय किस्म, धान की कटाई और नमी के अनुसार बदलता है।",
+    "sowing_classes": {
+      "timely": "क्षेत्र/किस्म की अनुशंसित अवधि में बुवाई",
+      "late": "अनुशंसित समय से स्पष्ट देरी; late-sown variety और अलग management पर विचार"
+    },
+    "stages": [
+      "germination",
+      "crown_root_initiation",
+      "tillering",
+      "jointing",
+      "booting",
+      "heading",
+      "flowering",
+      "milk",
+      "dough",
+      "maturity"
+    ],
+    "critical_stage": "क्राउन रूट इनिशिएशन (CRI) पर पर्याप्त नमी अत्यंत महत्वपूर्ण है।",
+    "stage_policy": "सिर्फ calendar date से stage तय न करें; sowing_date + variety_duration + weather/field observation का उपयोग करें।"
+  },
+  "varieties": {
+    "timely_sown_irrigated": {
+      "K_0307": {
+        "name_hi": "K 0307",
+        "evidence_level": "A"
+      },
+      "HD_2733": {
+        "name_hi": "HD 2733",
+        "evidence_level": "A"
+      },
+      "HD_2824": {
+        "name_hi": "HD 2824",
+        "evidence_level": "A"
+      },
+      "HP_1761": {
+        "name_hi": "HP 1761",
+        "evidence_level": "A"
+      },
+      "PBW_443": {
+        "name_hi": "PBW 443",
+        "evidence_level": "A"
+      },
+      "HUW_468": {
+        "name_hi": "HUW 468",
+        "evidence_level": "A"
+      },
+      "K_9107": {
+        "name_hi": "K 9107",
+        "evidence_level": "A"
+      },
+      "NW_1012": {
+        "name_hi": "NW 1012",
+        "evidence_level": "A"
+      }
+    },
+    "additional_regionally_relevant": {
+      "DBW_187": {
+        "name_hi": "DBW 187",
+        "note": "NEPZ में timely-sown irrigated conditions के लिए ICAR द्वारा अनुशंसित।",
+        "evidence_level": "A"
+      },
+      "HD_3226": {
+        "name_hi": "HD 3226",
+        "note": "NEPZ सहित timely-sown irrigated conditions में उपयोग; रोगों के प्रति बहु-प्रतिरोध का ICAR उल्लेख।",
+        "evidence_level": "A"
+      }
+    },
+    "variety_duration_policy": "किस्म की आधिकारिक maturity अवधि उपलब्ध होने पर वही उपयोग करें; अनुमानित अवधि पर confidence कम रखें।"
+  },
+  "weather_model": {
+    "inputs": [
+      "minimum_temperature",
+      "maximum_temperature",
+      "relative_humidity",
+      "rainfall_24h",
+      "rainfall_3d",
+      "rainfall_7d",
+      "forecast_rainfall_3d",
+      "fog_hours",
+      "cloud_cover",
+      "wind_speed"
+    ],
+    "derived_features": [
+      "cold_spell",
+      "heat_stress",
+      "fog_persistence",
+      "excess_rain",
+      "waterlogging",
+      "dry_spell",
+      "humidity_persistence"
+    ],
+    "policy": "मौसम केवल risk modifier है; disease confirmation के लिए field symptoms/inspection जरूरी है।"
+  },
+  "pests": {
+    "aphid": {
+      "name_hi": "माहू",
+      "stages": [
+        "tillering",
+        "booting",
+        "heading",
+        "flowering",
+        "milk"
+      ],
+      "symptoms": [
+        "पत्तियों/बालियों पर छोटे रस चूसने वाले कीट",
+        "चिपचिपा पदार्थ और कालिख जैसी फफूंद दिखाई दे सकती है"
+      ],
+      "risk_factors": [
+        "मौसम अपेक्षाकृत गर्म होना",
+        "घनी फसल",
+        "अत्यधिक नत्रजन"
+      ],
+      "field_action": "पौधों और बालियों पर कीटों की नियमित गिनती करें; आर्थिक क्षति स्तर पर ही नियंत्रण निर्णय लें।",
+      "evidence_level": "A/B"
+    },
+    "termite": {
+      "name_hi": "दीमक",
+      "stages": [
+        "germination",
+        "establishment",
+        "tillering"
+      ],
+      "symptoms": [
+        "पौधों का सूखना",
+        "जड़ों/तने के आधार पर क्षति"
+      ],
+      "risk_factors": [
+        "सूखी मिट्टी",
+        "कम नमी",
+        "पिछली फसल के अवशेष"
+      ],
+      "field_action": "खेत की नमी और पौधों की जड़/तना स्थिति जांचें।",
+      "evidence_level": "B"
+    },
+    "armyworm": {
+      "name_hi": "आर्मीवर्म",
+      "stages": [
+        "vegetative",
+        "tillering"
+      ],
+      "symptoms": [
+        "पत्तियों का तेजी से खाना",
+        "रात में अधिक सक्रिय लार्वा"
+      ],
+      "field_action": "शाम/रात में खेत निरीक्षण और क्षति का रिकॉर्ड रखें।",
+      "evidence_level": "B"
+    }
+  },
+  "diseases": {
+    "foliar_blight": {
+      "name_hi": "फोलियर ब्लाइट",
+      "importance": "बिहार में गेहूं उत्पादन की प्रमुख documented बाधाओं में शामिल।",
+      "stages": [
+        "tillering",
+        "jointing",
+        "booting",
+        "heading"
+      ],
+      "risk_factors": [
+        "ऊंची आर्द्रता",
+        "बार-बार अनुकूल मौसम",
+        "घनी फसल",
+        "संवेदनशील किस्म"
+      ],
+      "symptoms": [
+        "पत्तियों पर भूरे/पीले धब्बे और धीरे-धीरे पत्ती क्षेत्र का नुकसान"
+      ],
+      "field_action": "निचली और ऊपरी पत्तियों पर धब्बों का प्रतिशत रिकॉर्ड करें।",
+      "evidence_level": "A"
+    },
+    "yellow_rust": {
+      "name_hi": "पीला रतुआ",
+      "stages": [
+        "tillering",
+        "jointing",
+        "booting",
+        "heading"
+      ],
+      "risk_factors": [
+        "ठंडा और नम मौसम",
+        "लंबे समय तक पत्ती पर नमी"
+      ],
+      "symptoms": [
+        "पीले रंग की धारियों में urediniospores"
+      ],
+      "field_action": "खेत में धारियों जैसे पीले लक्षण दिखें तो फोटो/विशेषज्ञ पुष्टि कराएं।",
+      "evidence_level": "A"
+    },
+    "leaf_rust": {
+      "name_hi": "भूरा/पत्ती रतुआ",
+      "stages": [
+        "tillering",
+        "heading",
+        "grain_filling"
+      ],
+      "risk_factors": [
+        "अनुकूल तापमान",
+        "नमी"
+      ],
+      "symptoms": [
+        "नारंगी-भूरे छोटे pustules"
+      ],
+      "field_action": "पत्तियों की नियमित निगरानी और variety resistance दर्ज करें।",
+      "evidence_level": "A"
+    },
+    "powdery_mildew": {
+      "name_hi": "पाउडरी मिल्ड्यू",
+      "stages": [
+        "vegetative",
+        "tillering",
+        "booting"
+      ],
+      "risk_factors": [
+        "ठंडा मौसम",
+        "ऊंची आर्द्रता"
+      ],
+      "symptoms": [
+        "पत्तियों पर सफेद चूर्ण जैसा आवरण"
+      ],
+      "evidence_level": "A"
+    },
+    "karnal_bunt": {
+      "name_hi": "करनाल बंट",
+      "stages": [
+        "flowering",
+        "grain_development"
+      ],
+      "risk_factors": [
+        "फूल आने के आसपास अनुकूल नमी/मौसम"
+      ],
+      "symptoms": [
+        "कुछ दानों में काला चूर्ण और विशिष्ट गंध"
+      ],
+      "field_action": "संदिग्ध नमूने को विशेषज्ञ/प्रयोगशाला से सत्यापित करें।",
+      "evidence_level": "A"
+    }
+  },
+  "heat_and_cold": {
+    "terminal_heat": {
+      "name_hi": "अंतिम अवस्था की गर्मी",
+      "risk_stages": [
+        "flowering",
+        "grain_filling",
+        "maturity"
+      ],
+      "effects": [
+        "दाने भरने की अवधि कम होना",
+        "उपज में कमी"
+      ],
+      "engine_rule": "अधिकतम तापमान और flowering/grain filling overlap होने पर heat stress score बढ़ाएं।"
+    },
+    "cold_fog": {
+      "name_hi": "ठंड/कोहरा",
+      "risk_stages": [
+        "tillering",
+        "jointing"
+      ],
+      "effects": [
+        "फसल वृद्धि धीमी",
+        "कुछ रोगों के लिए अनुकूल सूक्ष्म वातावरण"
+      ],
+      "engine_rule": "लगातार ठंड/कोहरा को disease risk modifier के रूप में उपयोग करें, निदान के रूप में नहीं।"
+    }
+  },
+  "irrigation": {
+    "critical_stages": [
+      "crown_root_initiation",
+      "flowering",
+      "grain_filling"
+    ],
+    "rule": "सिंचाई उपलब्धता, मिट्टी की नमी और वर्षा को साथ देखकर irrigation alert बनाएं।",
+    "district_evidence": "कुछ Bihar district contingency plans में wheat के लिए drought/cold/frost परिस्थितियों में irrigation/mulching जैसी रणनीतियां दी गई हैं।"
+  },
+  "nutrient_rules": {
+    "nitrogen": {
+      "name_hi": "नत्रजन",
+      "rule": "अधिक नत्रजन से फसल की अधिक कोमल वृद्धि और कुछ pest/disease risk बढ़ सकता है; संतुलित मात्रा रखें।"
+    },
+    "zinc": {
+      "name_hi": "जस्ता",
+      "rule": "मिट्टी परीक्षण/फसल लक्षण के आधार पर कमी की पुष्टि करें; स्वतः high-dose recommendation न दें।"
+    },
+    "sulphur": {
+      "name_hi": "गंधक",
+      "rule": "कमी का निर्णय मिट्टी परीक्षण और स्थानीय अनुशंसा से करें।"
+    }
+  },
+  "risk_engine": {
+    "score_range": [
+      0,
+      100
+    ],
+    "components": {
+      "weather": 25,
+      "crop_stage": 20,
+      "variety_and_sowing": 15,
+      "field_observation": 30,
+      "field_history": 10
+    },
+    "levels": {
+      "low": [
+        0,
+        24
+      ],
+      "medium": [
+        25,
+        49
+      ],
+      "high": [
+        50,
+        74
+      ],
+      "very_high": [
+        75,
+        100
+      ]
+    },
+    "confidence_levels": [
+      "low",
+      "medium",
+      "high",
+      "field_confirmed"
+    ],
+    "hard_rule": "मौसम अकेले disease diagnosis नहीं कर सकता।",
+    "late_sowing_rule": "देर से बुवाई की स्थिति को अलग crop calendar और variety model से score करें।"
+  },
+  "alert_system": {
+    "fields": [
+      "district",
+      "sowing_date",
+      "variety",
+      "crop_stage",
+      "risk_level",
+      "possible_issue",
+      "weather_reason",
+      "field_symptom_to_check",
+      "confidence",
+      "next_check"
+    ],
+    "language": "सरल हिंदी",
+    "automatic_chemical_recommendation": false
+  },
+  "field_validation": {
+    "required": [
+      "district",
+      "block",
+      "village",
+      "variety",
+      "sowing_date",
+      "irrigation",
+      "crop_stage",
+      "weather_snapshot",
+      "symptoms",
+      "photo_if_available",
+      "expert_confirmation",
+      "outcome"
+    ],
+    "metrics": [
+      "precision",
+      "recall",
+      "f1",
+      "false_alert_rate",
+      "missed_alert_rate",
+      "calibration_error"
+    ],
+    "goal": "जिला और किस्म-विशिष्ट rules को verified field observations से calibrate करना।"
+  },
+  "source_registry": {
+    "bihar_agriculture_department": "बिहार कृषि विभाग — 4 agro-climatic zones और wheat को प्रमुख Rabi crop के रूप में दर्शाता है।",
+    "icar_bihar_profile": "ICAR Bihar profile — wheat area, production, productivity, constraints और Bihar के लिए varieties/technology interventions।",
+    "icar_crida": "ICAR-CRIDA — Bihar के 38 districts के contingency plans और wheat response strategies।",
+    "icar_varieties": "ICAR variety resources — wheat variety characteristics/recommendations।"
+  }
+}

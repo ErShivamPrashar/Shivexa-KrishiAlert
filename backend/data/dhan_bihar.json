@@ -1,0 +1,1335 @@
+{
+  "crop": {
+    "crop_id": "rice",
+    "crop_name": "धान",
+    "scientific_name": "Oryza sativa",
+    "region": {
+      "state": "बिहार",
+      "pilot_district": "पूर्वी चंपारण",
+      "pilot_city": "मोतिहारी"
+    }
+  },
+  "pests": [
+    {
+      "pest_id": "yellow_stem_borer",
+      "name": "पीला तना छेदक",
+      "scientific_name": "Scirpophaga incertulas",
+      "importance": "प्रमुख धान कीट",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 120
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग"
+      ],
+      "symptoms": [
+        "बीच का पत्ता सूख जाता है।",
+        "सूखा हुआ बीच का पत्ता आसानी से खिंच सकता है।",
+        "बाली निकलने के समय सफेद बाली बनती है।",
+        "सफेद बाली में दाने खाली या कम हो सकते हैं।",
+        "तने में छेद या सुरंग दिखाई दे सकती है।"
+      ],
+
+        "weightage": {
+        "temperature": 20,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_observation": 20
+      },
+
+      "weather_conditions": {
+        "temperature_c": {
+            "minimum": 21,
+            "maximum": 36
+          
+        },
+        "humidity_percent": {
+            "minimum": 85,
+            "maximum": 92
+        
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+         "last_72_hours_min_mm": 10
+        }
+      },
+      "economic_threshold": {
+        "nursery": "1 अंड समूह प्रति वर्ग मीटर",
+        "early_to_late_tillering": "2 अंड समूह प्रति वर्ग मीटर या 10 प्रतिशत dead heart या 1 पतंगा प्रति वर्ग मीटर या 25 पतंगे प्रति ट्रैप प्रति सप्ताह",
+        "panicle_initiation_to_booting": "2 अंड समूह प्रति वर्ग मीटर या 1 पतंगा प्रति वर्ग मीटर या 25 पतंगे प्रति ट्रैप प्रति सप्ताह"
+      },
+      "monitoring": [
+        "फेरोमोन ट्रैप से पतंगों की निगरानी करें।",
+        "सूखे बीच के पत्ते देखें।",
+        "सफेद बालियों की जाँच करें।",
+        "खेत में तने और पत्तियों का निरीक्षण करें।"
+      ],
+      "actions": [
+        "प्रभावित पौधों और सफेद बालियों को निकालकर नष्ट करें।",
+        "कटाई के बाद धान की ठूंठ खेत में न छोड़ें।",
+        "अधिक नाइट्रोजन का उपयोग न करें।",
+        "आर्थिक सीमा पार होने पर ही विशेषज्ञ से उपचार सलाह लें।"
+      ],
+      "organic_solution": [
+        "फेरोमोन ट्रैप से निगरानी और mass trapping करें।",
+        "खेत की मेड़ और आसपास की वैकल्पिक घास हटाएँ।",
+        "मकड़ी और परजीवी ततैया जैसे प्राकृतिक शत्रुओं को बचाएँ।",
+        "नीम खली का उपयोग स्थानीय कृषि विशेषज्ञ की सलाह के अनुसार करें।"
+      ]
+    },
+
+    {
+      "pest_id": "brown_plant_hopper",
+      "name": "भूरा फुदका",
+      "scientific_name": "Nilaparvata lugens",
+      "importance": "प्रमुख धान कीट",
+      "affected_stage_days": {
+        "start_day": 36,
+        "end_day": 135
+      },
+      "affected_stages": [
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग",
+        "फूल"
+      ],
+
+        "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+
+      "symptoms": [
+        "पौधे के नीचे पानी की सतह के ऊपर फुदके दिखाई देते हैं।",
+        "पत्तियाँ पहले पीली और बाद में भूरी होती हैं।",
+        "गोल या अनियमित सूखे पैच बनते हैं।",
+        "अधिक प्रकोप में पूरा खेत सूख सकता है।"
+      ],
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 28,
+          "maximum": 34
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 95,
+          "minimum_duration_hours": 8
+        },
+        "wind_speed_kmh": {
+          "maximum": 12
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "हल्की बारिश या लगातार नमी"
+        },
+        "field_conditions": [
+          "खेत में पानी लगातार खड़ा रहना",
+          "फसल का बहुत घना होना",
+          "अधिक नाइट्रोजन का उपयोग"
+        ]
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "10 से 15 फुदके प्रति पौधा",
+        "panicle_initiation_to_booting": "15 से 20 फुदके प्रति पौधा"
+      },
+      "monitoring": [
+        "पौधे के आधार पर फुदके गिनें।",
+        "पत्तियों का पीलापन देखें।",
+        "सूखे हुए पैच की जाँच करें।",
+        "प्राकृतिक शत्रुओं जैसे मकड़ी को पहचानें।"
+      ],
+      "actions": [
+        "20 पौधों के आधार पर फुदकों की संख्या गिनें।",
+        "भारी प्रकोप में पानी 3 से 4 दिन निकालें, यदि फसल की स्थिति अनुमति दे।",
+        "अधिक नाइट्रोजन न डालें।",
+        "अनावश्यक broad-spectrum कीटनाशक न डालें।"
+      ],
+      "organic_solution": [
+        "मकड़ी, mirid bug और अन्य प्राकृतिक शत्रुओं को बचाएँ।",
+        "नीम आधारित जैविक उत्पाद स्थानीय सलाह के अनुसार अपनाएँ।",
+        "नाइट्रोजन को भागों में दें।",
+        "खेत में लगातार पानी न भरें।"
+      ]
+    },
+
+    {
+      "pest_id": "white_backed_plant_hopper",
+      "name": "सफेद पीठ वाला फुदका",
+      "scientific_name": "Sogatella furcifera",
+      "importance": "पूर्वी भारत के लिए महत्वपूर्ण",
+      "affected_stage_days": {
+        "start_day": 36,
+        "end_day": 105
+      },
+      "affected_stages": [
+        "कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग"
+      ],
+
+         "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+
+      "symptoms": [
+        "पौधे के नीचे छोटे फुदके दिखाई देते हैं।",
+        "पत्तियाँ पीली होकर सूख सकती हैं।",
+        "अधिक प्रकोप में सूखे हुए पैच बनते हैं।"
+      ],
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "बारिश के बाद अधिक नमी"
+        },
+        "field_conditions": [
+          "फसल का बहुत घना होना",
+          "अधिक नाइट्रोजन",
+          "खेत में पानी खड़ा रहना"
+        ]
+      },
+      "economic_threshold": {
+        "tillering": "10 से 15 फुदके प्रति पौधा",
+        "panicle_initiation_to_booting": "15 से 20 फुदके प्रति पौधा"
+      },
+      "monitoring": [
+        "पौधे के आधार की जाँच करें।",
+        "फुदकों की संख्या गिनें।",
+        "पीली पत्तियों और सूखे पैच को देखें।"
+      ],
+      "actions": [
+        "पौधे के आधार की नियमित जाँच करें।",
+        "अधिक नाइट्रोजन से बचें।",
+        "खेत में पानी लगातार खड़ा न रहने दें।",
+        "फुदकों की संख्या आर्थिक सीमा से मिलाएँ।"
+      ],
+      "organic_solution": [
+        "मकड़ी और अन्य प्राकृतिक शत्रुओं को बचाएँ।",
+        "नीम आधारित उपाय स्थानीय सलाह के अनुसार अपनाएँ।",
+        "घनी फसल में उचित दूरी और संतुलित खाद रखें।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_leaf_folder",
+      "name": "धान का पत्ती मोड़क",
+      "scientific_name": "Cnaphalocrocis medinalis",
+      "importance": "प्रमुख धान कीट",
+      "affected_stage_days": {
+        "start_day": 36,
+        "end_day": 105
+      },
+      "affected_stages": [
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग"
+      ],
+         "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "symptoms": [
+        "पत्ती लंबाई में मुड़ी हुई दिखाई देती है।",
+        "मुड़ी पत्ती के अंदर हरी परत खुरची हुई होती है।",
+        "पत्ती पर सफेद या पारदर्शी लंबी धारियाँ बनती हैं।",
+        "अधिक प्रकोप में खेत सफेद या कागज जैसा दिखता है।"
+      ],
+      "weather_conditions": {
+        "temperature_c": {
+          "maximum": 30,
+          "minimum": 34
+        },
+        "humidity_percent": {
+          "minimum": 88,
+          "maximum": 94
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10
+        },
+        "field_conditions": [
+          "घनी फसल",
+          "छायादार वातावरण",
+          "अधिक नाइट्रोजन"
+        ]
+      },
+      "economic_threshold": {
+        "tillering_to_booting": "2 पूरी तरह क्षतिग्रस्त पत्तियाँ प्रति पौधा"
+      },
+      "monitoring": [
+        "मुड़ी हुई पत्तियों को खोलकर इल्ली देखें।",
+        "सफेद धारियों वाली पत्तियाँ देखें।",
+        "क्षतिग्रस्त पत्तियों की संख्या गिनें।"
+      ],
+      "actions": [
+        "मुड़ी हुई पत्तियों को खोलकर इल्ली देखें।",
+        "अधिक नाइट्रोजन न डालें।",
+        "खेत में बहुत अधिक घनत्व से बचें।",
+        "क्षतिग्रस्त पत्तियों की संख्या रिकॉर्ड करें।"
+      ],
+      "organic_solution": [
+        "मकड़ी और परजीवी ततैया जैसे प्राकृतिक शत्रुओं को बचाएँ।",
+        "नीम आधारित जैविक उत्पाद स्थानीय सलाह से अपनाएँ।",
+        "अनावश्यक broad-spectrum कीटनाशक न डालें।",
+        "प्रकाश या pheromone monitoring trap का उपयोग करें।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_hispa",
+      "name": "धान हिस्पा",
+      "scientific_name": "Dicladispa armigera",
+      "importance": "बिहार का क्षेत्रीय महत्वपूर्ण कीट",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले"
+      ],
+          "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_observation": 20,
+        "field_conditions": 20
+      },
+      "symptoms": [
+        "पत्ती की ऊपरी सतह खुरच जाती है।",
+        "पत्तियों पर सफेद धारियाँ बनती हैं।",
+        "पत्ती पर खिड़की जैसी पारदर्शी जगह दिखाई देती है।",
+        "पत्तियों पर वयस्क कीट या लार्वा दिख सकते हैं।"
+      ],
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 24,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 75,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "नमी वाली स्थिति"
+        }
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "2 वयस्क कीट या 2 सूखी पत्तियाँ प्रति पौधा"
+      },
+      "monitoring": [
+        "पत्तियों की खुरची हुई सतह देखें।",
+        "वयस्क कीट और लार्वा देखें।",
+        "20 पौधों में सूखी या प्रभावित पत्तियाँ गिनें।"
+      ],
+      "actions": [
+        "बहुत प्रभावित पत्तियों के ऊपरी भाग को काटकर नष्ट करें।",
+        "स्वीप नेट से वयस्क कीटों की निगरानी करें।",
+        "नाइट्रोजन की अगली मात्रा रोकें।",
+        "पुरानी धान की फसल और स्वयं उगे पौधे हटाएँ।"
+      ],
+      "organic_solution": [
+        "वयस्क कीटों को स्वीप नेट से एकत्र करके नष्ट करें।",
+        "प्रभावित पत्तियों को खेत में न छोड़ें।",
+        "नीम खली का उपयोग स्थानीय सलाह से करें।",
+        "प्राकृतिक शत्रुओं को बचाएँ।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_gall_midge",
+      "name": "धान का गाल मिज",
+      "scientific_name": "Orseolia oryzae",
+      "importance": "महत्वपूर्ण धान कीट",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले"
+      ],
+         "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_observation": 20,
+        "field_conditions": 15
+      },
+      "symptoms": [
+        "चाँदी जैसी लंबी खोखली पत्ती निकलती है।",
+        "प्रभावित कल्ले में सामान्य बाली नहीं बनती।",
+        "सिल्वर शूट खेत में दिखाई देता है।"
+      ],
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 75,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "बारिश के बाद नमी"
+        }
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "1 गाल प्रति वर्ग मीटर या 10 प्रतिशत सिल्वर शूट"
+      },
+      "monitoring": [
+        "20 पौधों में सिल्वर शूट गिनें।",
+        "खेत की घास और पुराने कल्ले देखें।",
+        "प्रभावित कल्ले में बाली बनने की स्थिति देखें।"
+      ],
+      "actions": [
+        "सिल्वर शूट वाले कल्ले निकालकर नष्ट करें।",
+        "मेड़ और खेत की घास हटाएँ।",
+        "एक क्षेत्र में रोपाई लगभग एक साथ करें।",
+        "अधिक नाइट्रोजन से बचें।"
+      ],
+      "organic_solution": [
+        "प्रभावित कल्ले हाथ से निकालें।",
+        "घास और वैकल्पिक मेजबान हटाएँ।",
+        "प्रतिरोधी या सहनशील स्थानीय किस्म चुनें।",
+        "नीम आधारित उपाय विशेषज्ञ की सलाह से अपनाएँ।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_caseworm",
+      "name": "धान का केसवर्म",
+      "scientific_name": "Nymphula depunctalis",
+      "importance": "निचले और पानी भरे क्षेत्रों का क्षेत्रीय कीट",
+      "affected_stage_days": {
+        "start_day": 36,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले"
+      ],
+      "symptoms": [
+        "पत्ती के टुकड़े से नली जैसी केस बनती है।",
+        "कटी हुई पत्तियाँ पानी पर तैरती हैं।",
+        "पत्तियाँ पूरी तरह क्षतिग्रस्त हो सकती हैं।"
+      ],
+          "weightage": {
+        "temperature": 10,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 12
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 20,
+          "condition": "लगातार बारिश और जलभराव"
+        }
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "2 पूरी तरह क्षतिग्रस्त पत्तियाँ प्रति पौधा"
+      },
+      "monitoring": [
+        "पानी पर तैरती कटी पत्तियाँ देखें।",
+        "केस और लार्वा की जाँच करें।",
+        "क्षतिग्रस्त पत्तियों की संख्या गिनें।"
+      ],
+      "actions": [
+        "खेत में पानी लगातार खड़ा न रहने दें।",
+        "फसल की स्थिति अनुमति दे तो 5 से 7 दिन पानी निकालने की सलाह लें।",
+        "खेत में उचित दूरी रखें।",
+        "अधिक नाइट्रोजन न डालें।"
+      ],
+      "organic_solution": [
+        "पत्ती की केस और लार्वा हाथ से एकत्र करके नष्ट करें।",
+        "जलनिकासी सुधारें।",
+        "पुरानी घास और वैकल्पिक मेजबान हटाएँ।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_mealy_bug",
+      "name": "धान का मिलीबग",
+      "scientific_name": "Brevennia rehi",
+      "importance": "ऊपरी भूमि वाले धान में क्षेत्रीय महत्वपूर्ण",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "पौध अवस्था",
+        "कल्ले"
+      ],
+      "symptoms": [
+        "पौधे के आधार या पत्ती-आवरण पर सफेद मोम जैसी कॉलोनी।",
+        "पौधे पीले और कमजोर होते हैं।",
+        "कल्ले कम निकलते हैं।"
+      ],
+         "weightage": {
+        "temperature": 20,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 28,
+          "maximum": 35
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 85
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_max_mm": 5,
+          "condition": "लंबे सूखे समय में जोखिम बढ़ सकता है"
+        }
+      },
+      "monitoring": [
+        "पौधे के आधार पर सफेद कॉलोनी देखें।",
+        "20 पौधों में प्रभावित पौधों की संख्या गिनें।",
+        "मेड़ और खेत की खरपतवार देखें।"
+      ],
+      "actions": [
+        "बहुत प्रभावित पौधों को निकालें।",
+        "मेड़ और खेत की खरपतवार हटाएँ।",
+        "खेत में उचित नमी बनाए रखें।",
+        "फोटो लेकर विशेषज्ञ से पुष्टि करें।"
+      ],
+      "organic_solution": [
+        "सफेद कॉलोनी वाले पौधे अलग करें।",
+        "नीम आधारित जैविक उपाय विशेषज्ञ से मात्रा पूछकर अपनाएँ।",
+        "खेत की खरपतवार और वैकल्पिक मेजबान हटाएँ।"
+      ]
+    },
+
+    {
+      "pest_id": "rice_gundhi_bug",
+      "name": "धान का गंधी बग",
+      "scientific_name": "Leptocorisa acuta",
+      "importance": "दाना बनने के समय महत्वपूर्ण",
+      "affected_stage_days": {
+        "start_day": 106,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "फूल",
+        "दूधिया दाना"
+      ],
+      "symptoms": [
+        "कीट दूधिया दाने से रस चूसता है।",
+        "दाने खाली या बदरंग हो जाते हैं।",
+        "कीट को छूने पर दुर्गंध आती है।"
+      ],
+           "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 90
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "फूल और दूधिया दाने के समय लगातार नमी"
+        }
+      },
+      "economic_threshold": {
+        "flowering_to_milky_grain": "2 कीट प्रति पौधा"
+      },
+      "monitoring": [
+        "सुबह या शाम बालियों की जाँच करें।",
+        "20 पौधों में गंधी बग गिनें।",
+        "दाने खाली या बदरंग हैं या नहीं देखें।"
+      ],
+      "actions": [
+        "सुबह या शाम बालियों की जाँच करें।",
+        "मेड़ की घास और वैकल्पिक मेजबान हटाएँ।",
+        "2 कीट प्रति पौधा से अधिक होने पर विशेषज्ञ से सलाह लें।"
+      ],
+      "organic_solution": [
+        "सुबह की ठंडी अवस्था में कीट पकड़कर नष्ट करें।",
+        "प्रकाश जाल का उपयोग निगरानी के लिए करें।",
+        "मेड़ और खेत की घास साफ रखें।",
+        "नीम आधारित उपाय स्थानीय सलाह के अनुसार अपनाएँ।"
+      ]
+    }
+  ],
+
+  "diseases": [
+    {
+      "disease_id": "rice_blast",
+      "name": "धान का ब्लास्ट रोग",
+      "scientific_name": "Magnaporthe oryzae",
+      "importance": "प्रमुख धान रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 125
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग",
+        "फूल"
+      ],
+      "symptoms": [
+        "पत्तियों पर नाव या तकुए के आकार के धब्बे।",
+        "धब्बे का बीच धूसर और किनारा भूरा होता है।",
+        "गर्दन या गाँठ काली पड़ सकती है।",
+        "बाली टूट सकती है या खाली दाने बन सकते हैं।"
+      ],
+       
+      "weightage": {
+        "temperature": 20,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 16,
+          "maximum": 30,
+          "night_temperature_min": 16,
+          "night_temperature_max": 22
+        },
+        "humidity_percent": {
+          "minimum": 85,
+          "maximum": 100,
+          "minimum_duration_hours": 6
+        },
+        "wind_speed_kmh": {
+          "maximum": 12
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 5,
+          "condition": "हल्की बारिश या रुक-रुककर बूंदाबांदी"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 8,
+          "dew_hours_min": 6,
+          "cloud_cover_min_percent": 70,
+          "excess_nitrogen": "जोखिम बढ़ाता है"
+        }
+      },
+      "economic_threshold": {
+        "foliar_blast": "3 से 5 धब्बे प्रति पत्ती",
+        "neck_blast": "2 से 5 संक्रमित गर्दन प्रति वर्ग मीटर"
+      },
+      "monitoring": [
+        "पत्तियों और बाली की गर्दन देखें।",
+        "20 पौधों में संक्रमित पत्तियाँ और बालियाँ गिनें।",
+        "ठंडी रात, ओस और लगातार नमी के बाद निरीक्षण करें।"
+      ],
+      "actions": [
+        "पत्तियों और बाली की गर्दन की जाँच करें।",
+        "अधिक नाइट्रोजन न डालें।",
+        "खेत में बहुत अधिक घनत्व से बचें।",
+        "संदिग्ध पत्ती की फोटो लेकर विशेषज्ञ को भेजें।"
+      ],
+      "organic_solution": [
+        "स्वस्थ और रोगमुक्त बीज का उपयोग करें।",
+        "प्रतिरोधी या सहनशील स्थानीय किस्म चुनें।",
+        "Trichoderma या Pseudomonas आधारित बीज उपचार स्थानीय सलाह से करें।",
+        "संतुलित खाद और उचित दूरी रखें।"
+      ]
+    },
+{
+      "disease_id": "rice_sheath_blight",
+      "name": "धान का शीथ ब्लाइट",
+      "scientific_name": "Rhizoctonia solani",
+      "importance": "प्रमुख धान रोग",
+      "affected_stage_days": {
+        "start_day": 36,
+        "end_day": 125
+      },
+      "affected_stages": [
+        "कल्ले",
+        "बाली बनने की शुरुआत",
+        "बूटिंग",
+        "फूल"
+      ],
+      "symptoms": [
+        "पानी की सतह के पास पत्ती-आवरण पर अंडाकार धब्बे।",
+        "धब्बे ऊपर की ओर फैलते हैं।",
+        "धब्बे का बीच सफेद और किनारा भूरा होता है।",
+        "पत्तियाँ और कल्ले झुलस सकते हैं।"
+      ],
+       "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 28,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 90,
+          "maximum": 100,
+          "minimum_duration_hours": 8
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "बार-बार बारिश या सूखे के बाद बारिश"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 6,
+          "standing_water": "जोखिम बढ़ाता है",
+          "dense_canopy": "जोखिम बढ़ाता है",
+          "excess_nitrogen": "जोखिम बढ़ाता है"
+        }
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "5 से 6 मिलीमीटर के धब्बे और 2 से 3 संक्रमित पौधे प्रति वर्ग मीटर",
+        "panicle_initiation_to_booting": "5 संक्रमित पौधे प्रति वर्ग मीटर"
+      },
+      "monitoring": [
+        "निचले पत्ती-आवरण की जाँच करें।",
+        "पानी की सतह के पास धब्बे देखें।",
+        "20 पौधों में संक्रमित पौधों की संख्या गिनें।"
+      ],
+      "actions": [
+        "खेत में पानी लगातार खड़ा न रहने दें।",
+        "अधिक नाइट्रोजन न डालें।",
+        "फसल बहुत घनी हो तो विशेषज्ञ से सलाह लें।",
+        "संक्रमित पत्ती-आवरण की फोटो लें।"
+      ],
+      "organic_solution": [
+        "संतुलित खाद का उपयोग करें।",
+        "जलनिकासी सुधारें।",
+        "Trichoderma आधारित जैविक उपाय स्थानीय सलाह से अपनाएँ।",
+        "संक्रमित अवशेषों को खेत में न छोड़ें।"
+      ]
+    },
+
+    {
+      "disease_id": "bacterial_leaf_blight",
+      "name": "जीवाणु झुलसा रोग",
+      "scientific_name": "Xanthomonas oryzae pv. oryzae",
+      "importance": "प्रमुख धान रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 90
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "कल्ले",
+        "बाली बनने की शुरुआत"
+      ],
+      "symptoms": [
+        "पत्ती के सिरे या किनारे से पानी जैसे धब्बे।",
+        "धब्बे पीले या भूसे के रंग के होते हैं।",
+        "धब्बे लहरदार तरीके से नीचे की ओर बढ़ते हैं।",
+        "छोटे पौधे अचानक सूख सकते हैं।"
+      ],
+          "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 10,
+        "crop_stage": 10,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 35
+        },
+        "humidity_percent": {
+          "minimum": 75,
+          "maximum": 100,
+          "minimum_duration_hours": 8
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 20,
+          "rain_events_last_24_hours_min": 2
+        },
+        "additional_conditions": {
+          "standing_water": "जोखिम बढ़ाता है",
+          "cloud_cover_min_percent": 70,
+          "excess_nitrogen": "जोखिम बढ़ाता है"
+        }
+      },
+      "economic_threshold": {
+        "nursery": "2 से 3 संक्रमित पौधे प्रति वर्ग मीटर",
+        "tillering": "2 से 3 संक्रमित पत्तियाँ प्रति वर्ग मीटर"
+      },
+      "monitoring": [
+        "भारी बारिश और तेज हवा के बाद खेत की जाँच करें।",
+        "पत्ती के किनारे से शुरू हुए धब्बे देखें।",
+        "20 पौधों में संक्रमित पत्तियाँ गिनें।"
+      ],
+      "actions": [
+        "भारी बारिश और तेज हवा के बाद खेत की जाँच करें।",
+        "पानी का निकास रखें।",
+        "अधिक नाइट्रोजन न डालें।",
+        "एक खेत का संक्रमित पानी दूसरे खेत में न जाने दें।",
+        "रोग की पुष्टि विशेषज्ञ से कराएँ।"
+      ],
+      "organic_solution": [
+        "स्वस्थ और रोगमुक्त बीज का उपयोग करें।",
+        "रोग-सहनशील स्थानीय किस्म चुनें।",
+        "स्वच्छ जल प्रबंधन रखें।",
+        "संक्रमित पौधों और अवशेषों को खेत में न फैलाएँ।",
+        "जैविक उपाय केवल स्थानीय विशेषज्ञ की सलाह से अपनाएँ।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_brown_spot",
+      "name": "धान का भूरा धब्बा रोग",
+      "scientific_name": "Bipolaris oryzae",
+      "importance": "प्रमुख धान रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 160
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "कल्ले",
+        "बूटिंग",
+        "पकना"
+      ],
+      "symptoms": [
+        "पत्तियों पर गोल या अंडाकार भूरे धब्बे।",
+        "धब्बों के चारों ओर पीला घेरा।",
+        "अधिक रोग में खेत लाल-भूरा दिखाई दे सकता है।",
+        "दाने बदरंग हो सकते हैं।"
+      ],
+       "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 20,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 75,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10
+        },
+        "additional_conditions": {
+          "poor_soil_fertility": "जोखिम बढ़ाती है",
+          "moisture_stress": "जोखिम बढ़ाता है",
+          "unbalanced_nutrition": "जोखिम बढ़ाता है"
+        }
+      },
+      "economic_threshold": {
+        "tillering": "2 से 3 धब्बे प्रति पत्ती और 2 से 3 संक्रमित पौधे प्रति वर्ग मीटर"
+      },
+      "monitoring": [
+        "20 पौधों में धब्बेदार पत्तियाँ गिनें।",
+        "दाने का रंग और गुणवत्ता देखें।",
+        "कम उर्वरता और पानी की कमी वाले खेतों की विशेष जाँच करें।"
+      ],
+      "actions": [
+        "पौधे में पोषण और पानी की कमी न होने दें।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "पत्तियों और दानों का निरीक्षण करें।",
+        "रोग की पुष्टि के बाद ही उपचार करें।"
+      ],
+      "organic_solution": [
+        "गोबर की सड़ी खाद या कम्पोस्ट का उपयोग करें।",
+        "संतुलित पोषण रखें।",
+        "स्वस्थ बीज चुनें।",
+        "Trichoderma आधारित बीज उपचार स्थानीय सलाह से करें।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_sheath_rot",
+      "name": "धान का शीथ रॉट",
+      "scientific_name": "Sarocladium oryzae",
+      "importance": "क्षेत्रीय धान रोग",
+      "affected_stage_days": {
+        "start_day": 91,
+        "end_day": 125
+      },
+      "affected_stages": [
+        "बूटिंग",
+        "फूल"
+      ],
+      "symptoms": [
+        "ऊपरी पत्ती-आवरण पर लंबे धब्बे।",
+        "धब्बे का बीच धूसर और किनारा भूरा होता है।",
+        "बूट पत्ती भूरी या काली होकर सड़ सकती है।",
+        "दाने कम भरे या बदरंग हो सकते हैं।"
+      ],
+           "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "बूटिंग और फूल के समय बारिश"
+        },
+        "additional_conditions": {
+          "dense_planting": "जोखिम बढ़ाता है",
+          "insect_injury": "जोखिम बढ़ाता है",
+          "excess_nitrogen": "जोखिम बढ़ाता है"
+        }
+      },
+      "economic_threshold": {
+        "tillering": "2 से 3 मिलीमीटर धब्बा और 3 से 5 संक्रमित पौधे प्रति वर्ग मीटर",
+        "panicle_initiation_to_booting": "5 संक्रमित पौधे प्रति वर्ग मीटर"
+      },
+      "monitoring": [
+        "बूट पत्ती की जाँच करें।",
+        "ऊपरी पत्ती-आवरण पर लंबे धब्बे देखें।",
+        "20 पौधों में संक्रमित बूट पत्तियाँ गिनें।"
+      ],
+      "actions": [
+        "बूट पत्ती की नियमित जाँच करें।",
+        "घनी फसल और अधिक नाइट्रोजन से बचें।",
+        "कीटों से होने वाली पत्ती-आवरण की चोट रोकें।",
+        "संदिग्ध पौधे की फोटो लेकर विशेषज्ञ से पुष्टि करें।"
+      ],
+      "organic_solution": [
+        "स्वस्थ बीज का उपयोग करें।",
+        "फसल में उचित दूरी रखें।",
+        "संक्रमित पौधों और अवशेषों को खेत में न छोड़ें।",
+        "जैविक फफूंद-रोधी उपाय विशेषज्ञ से पूछकर अपनाएँ।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_false_smut",
+      "name": "धान का फॉल्स स्मट",
+      "scientific_name": "Ustilaginoidea virens",
+      "importance": "महत्वपूर्ण धान रोग",
+      "affected_stage_days": {
+        "start_day": 91,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "बूटिंग",
+        "फूल",
+        "दूधिया दाना"
+      ],
+      "symptoms": [
+        "कुछ दानों की जगह पीले, नारंगी या हरे फफूंद के गोले बनते हैं।",
+        "बाली में दाने बदरंग दिखाई देते हैं।",
+        "बीज की गुणवत्ता घट सकती है।"
+      ],
+           "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "फूल आने के समय बारिश"
+        },
+        "additional_conditions": {
+          "cloud_cover_min_percent": 70,
+          "excess_nitrogen": "जोखिम बढ़ाता है"
+        }
+      },
+      "monitoring": [
+        "बूटिंग से दूधिया दाने तक बालियों की जाँच करें।",
+        "फफूंद के गोलों वाली बालियों की संख्या गिनें।",
+        "दाने के रंग और गुणवत्ता की जाँच करें।"
+      ],
+      "actions": [
+        "बूटिंग से दूधिया दाने तक बालियों की जाँच करें।",
+        "अधिक नाइट्रोजन न डालें।",
+        "संक्रमित बालियों की फोटो लें।",
+        "संक्रमित दानों को अगले मौसम के बीज के रूप में न रखें।"
+      ],
+      "organic_solution": [
+        "स्वस्थ और रोगमुक्त बीज का उपयोग करें।",
+        "संतुलित खाद दें।",
+        "संक्रमित बालियाँ हाथ से निकालकर बाहर नष्ट करें।",
+        "फसल अवशेषों को खेत में न छोड़ें।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_tungro",
+      "name": "धान का टुंग्रो रोग",
+      "scientific_name": "Rice tungro virus complex",
+      "importance": "क्षेत्रीय धान रोग",
+      "vector": [
+        "हरा फुदका",
+        "Nephotettix virescens",
+        "Nephotettix nigropictus"
+      ],
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "प्रारंभिक कल्ले",
+        "वनस्पतिक वृद्धि"
+      ],
+      "symptoms": [
+        "पत्तियाँ नारंगी-पीली होती हैं।",
+        "नई पत्तियों पर मोजेक जैसे धब्बे होते हैं।",
+        "पौधा बौना रहता है।",
+        "कल्ले कम निकलते हैं और दाने कम बनते हैं।"
+      ],
+          "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 5,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 90
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 5
+        }
+      },
+      "economic_threshold": {
+        "early_to_late_tillering": "1 संक्रमित पौधा प्रति वर्ग मीटर और 2 हरे फुदके प्रति पौधा"
+      },
+      "monitoring": [
+        "पीले और बौने पौधों की संख्या गिनें।",
+        "हरे फुदके की संख्या गिनें।",
+        "मेड़ और खेत की घास की जाँच करें।"
+      ],
+      "actions": [
+        "पीले और बौने पौधों को पहचानें।",
+        "प्रभावित पौधों को निकालें।",
+        "मेड़ और खेत की घास हटाएँ।",
+        "हरे फुदके की संख्या गिनें।",
+        "वायरस का पक्का निदान विशेषज्ञ से कराएँ।"
+      ],
+      "organic_solution": [
+        "रोग-सहनशील किस्म चुनें।",
+        "संक्रमित पौधों को हाथ से हटाएँ।",
+        "खरपतवार हटाएँ।",
+        "प्राकृतिक शत्रुओं को बचाएँ।",
+        "बिना पुष्टि के कोई दवा न सुझाएँ।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_bakanae",
+      "name": "धान का बकाने रोग",
+      "scientific_name": "Fusarium fujikuroi",
+      "importance": "क्षेत्रीय धान रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "पौध",
+        "प्रारंभिक कल्ले"
+      ],
+      "symptoms": [
+        "पौधे असामान्य रूप से लंबे और पतले होते हैं।",
+        "पत्तियाँ पीली और पौधा कमजोर होता है।",
+        "नर्सरी में पौधे मर सकते हैं।",
+        "मुख्य खेत में पौध की स्थापना कमजोर होती है।"
+      ],
+        "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 35
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 10,
+          "condition": "नर्सरी में लगातार नमी"
+        }
+      },
+      "additional_conditions": {
+        "infected_seed": "सबसे महत्वपूर्ण जोखिम",
+        "poor_nursery_sanitation": "जोखिम बढ़ाता है"
+      },
+      "monitoring": [
+        "नर्सरी में असामान्य रूप से लंबे पौधे देखें।",
+        "पीले और कमजोर पौधों की संख्या गिनें।",
+        "रोगी पौधों को मुख्य खेत में लगाने से पहले पहचानें।"
+      ],
+      "actions": [
+        "प्रमाणित और स्वस्थ बीज लें।",
+        "असामान्य पौधे नर्सरी से निकालें।",
+        "रोगी पौधों को मुख्य खेत में न लगाएँ।",
+        "नर्सरी में जलनिकासी और स्वच्छता रखें।"
+      ],
+      "organic_solution": [
+        "Trichoderma या Pseudomonas आधारित बीज उपचार स्थानीय सलाह से करें।",
+        "नर्सरी की मिट्टी और औजार साफ रखें।",
+        "रोगी पौधों और अवशेषों को खेत में न छोड़ें।"
+      ]
+    },
+
+    {
+      "disease_id": "rice_root_nematode",
+      "name": "धान का जड़ सूत्रकृमि",
+      "scientific_name": "Hirschmanniella oryzae",
+      "importance": "बिहार में रिपोर्ट किया गया क्षेत्रीय सूत्रकृमि",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 75
+      },
+      "affected_stages": [
+        "नर्सरी",
+        "पौध",
+        "कल्ले"
+      ],
+      "symptoms": [
+        "जड़ें भूरी और कमजोर होती हैं।",
+        "पौधे बौने और पीले रहते हैं।",
+        "कल्ले कम निकलते हैं।",
+        "पानी और पोषक तत्वों का अवशोषण घटता है।"
+      ],
+           "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 25,
+          "maximum": 35
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 15
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 20,
+          "condition": "लगातार अधिक नमी और पानी"
+        }
+      },
+      "additional_conditions": {
+        "standing_water": "जोखिम बढ़ा सकता है",
+        "continuous_rice_cultivation": "जोखिम बढ़ा सकती है",
+        "soil_test": "निदान के लिए आवश्यक"
+      },
+      "monitoring": [
+        "जड़ों को निकालकर भूरापन देखें।",
+        "बौने और पीले पौधों की संख्या गिनें।",
+        "जड़ और मिट्टी की प्रयोगशाला जाँच कराएँ।"
+      ],
+      "actions": [
+        "स्वस्थ पौध का उपयोग करें।",
+        "संक्रमित मिट्टी और पानी दूसरे खेत में न ले जाएँ।",
+        "फसल चक्र अपनाएँ।",
+        "जड़ और मिट्टी की जाँच कराएँ।"
+      ],
+      "organic_solution": [
+        "नीम खली का उपयोग स्थानीय कृषि विशेषज्ञ से मात्रा पूछकर करें।",
+        "फसल चक्र अपनाएँ।",
+        "स्वच्छ नर्सरी मिट्टी का उपयोग करें।",
+        "soil test के बाद ही जैविक nematode management करें।"
+      ]
+    }
+  ],
+
+  "source_metadata": [
+    {
+      "source_name": "Integrated Pest Management Package for Rice",
+      "publisher": "NIPHM, ICAR और DPPQ&S",
+      "source_type": "सरकारी IPM package",
+      "source_url": "https://niphm.gov.in/IPMPackages/Rice.pdf"
+    },
+    {
+      "source_name": "Web Enabled Weather Based Prediction for Insect Pests of Rice",
+      "publisher": "ICAR-NCIPM",
+      "source_type": "weather-based rice pest forecasting",
+      "source_url": "https://ncipm.icar.gov.in/NCIPMPDFs/Publication/InsectPestsRice_.pdf"
+    },
+    {
+      "source_name": "Package and Practices of Rice in Bihar",
+      "publisher": "बिहार कृषि विभाग",
+      "source_type": "बिहार-विशिष्ट rice package",
+      "source_url": "https://drdpat.bih.nic.in/Downloads/Rice%20in%20Bihar.pdf"
+    }
+  ],
+  "production_warnings": [
+    "यह JSON pest और disease knowledge base है, किसी खेत का live diagnosis नहीं।",
+    "Weather conditions risk indicators हैं; इन्हें वर्तमान खेत की reading न समझें।",
+    "Threshold और weather ranges को East Champaran के field data से validate करें।",
+    "किसान को 'संभावित जोखिम' दिखाएँ, पक्का रोग-निदान नहीं।",
+    "Chemical treatment इस JSON में जानबूझकर शामिल नहीं किया गया है।",
+    "Organic solution की मात्रा स्थानीय कृषि विशेषज्ञ से सत्यापित करनी होगी।",
+    "फोटो या लक्षण के आधार पर भी expert confirmation आवश्यक हो सकती है।"
+  ]
+}

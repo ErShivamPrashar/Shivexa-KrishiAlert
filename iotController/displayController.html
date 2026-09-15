@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shivexa KrishiAlert Controller</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Google Sans",sans-serif;
+}
+
+body{
+background:#f5f7fb;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+width:360px;
+background:white;
+border-radius:25px;
+padding:25px;
+box-shadow:0 10px 35px rgba(0,0,0,.15);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#34A853;
+text-align:center;
+}
+
+.status{
+margin-top:8px;
+text-align:center;
+color:#34A853;
+font-weight:600;
+}
+
+.display{
+margin-top:20px;
+background:#111;
+color:#00ff88;
+padding:15px;
+border-radius:15px;
+height:110px;
+font-size:15px;
+}
+
+.controller{
+margin-top:25px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:18px;
+}
+
+.row{
+display:flex;
+gap:40px;
+justify-content:center;
+}
+
+.btn{
+width:85px;
+height:85px;
+border:none;
+border-radius:50%;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+background:white;
+box-shadow:0 6px 15px rgba(0,0,0,.18);
+transition:.25s;
+}
+
+.btn:hover{
+background:#34A853;
+color:white;
+transform:scale(1.08);
+}
+
+.ok{
+background:#34A853;
+color:white;
+}
+
+.response{
+margin-top:20px;
+text-align:center;
+font-weight:bold;
+color:#4285F4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">
+🌿 Shivexa KrishiAlert
+</div>
+
+<div class="status">
+🟢 Device Connected
+</div>
+
+<div class="display" id="display">
+Current Menu : Home
+</div>
+
+
+<div class="controller">
+
+<!-- UP -->
+<button class="btn" onclick="send('up')">
+UP
+</button>
+
+
+<!-- BACK + OK -->
+<div class="row">
+
+<button class="btn" onclick="send('back')">
+BACK
+</button>
+
+<button class="btn ok" onclick="send('ok')">
+OK
+</button>
+
+</div>
+
+
+<!-- DOWN -->
+<button class="btn" onclick="send('down')">
+DOWN
+</button>
+
+
+</div>
+
+
+<div class="response" id="response">
+Ready
+</div>
+
+
+</div>
+
+
+<script>
+
+const BASE_URL="http://192.168.4.1";
+
+async function send(cmd){
+
+document.getElementById("response").innerHTML="Sending...";
+
+try{
+
+let r=await fetch(BASE_URL+"/api/"+cmd);
+
+let text=await r.text();
+
+document.getElementById("response").innerHTML=text;
+
+}
+
+catch(e){
+
+document.getElementById("response").innerHTML="Device Offline";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,739 @@
+{
+  "crop": {
+    "crop_id": "MAIZE_BIHAR",
+    "name_en": "Maize",
+    "name_hi": "मक्का",
+    "scientific_name": "Zea mays L.",
+    "state": "Bihar",
+    "importance": "बिहार की प्रमुख खाद्यान्न फसलों में मक्का शामिल है। शीतकालीन मक्का राज्य की महत्वपूर्ण फसल है।",
+    "production_data": {
+      "latest_reference_year": "2024-25",
+      "state_production_mt": 6602964,
+      "state_production_lakh_tonnes": 66.03,
+      "yield_kg_per_ha": 6913,
+      "source": "Bihar Directorate of Economics and Statistics",
+      "note": "यह राज्य-स्तरीय उत्पादन आँकड़ा है; जिला-वार उत्पादन को अलग आधिकारिक dataset से जोड़ना चाहिए।"
+    }
+  },
+
+  "seasons": {
+    "kharif": {
+      "name_hi": "खरीफ मक्का",
+      "typical_sowing_window": "मई के अंत से जून",
+      "main_risk": [
+        "अधिक वर्षा",
+        "जलभराव",
+        "फॉल आर्मीवर्म",
+        "पत्ती झुलसा रोग",
+        "तना छेदक"
+      ],
+      "management_priority": [
+        "अच्छी जल निकासी",
+        "समय पर बुवाई",
+        "प्रारंभिक अवस्था में नियमित निगरानी",
+        "व्हर्ल की जांच"
+      ]
+    },
+
+    "rabi": {
+      "name_hi": "रबी/शीतकालीन मक्का",
+      "importance": "बिहार में अत्यंत महत्वपूर्ण मक्का मौसम",
+      "typical_sowing_window": "क्षेत्र और किस्म के अनुसार अक्टूबर-नवंबर",
+      "main_risk": [
+        "सिंचाई की कमी",
+        "ठंड/कोहरा",
+        "पत्ती रोग",
+        "तना सड़न",
+        "पोषक तत्वों की कमी"
+      ],
+      "management_priority": [
+        "समय पर बुवाई",
+        "संतुलित सिंचाई",
+        "नाइट्रोजन का विभाजित उपयोग",
+        "जिंक एवं अन्य पोषक तत्वों की soil-test आधारित पूर्ति"
+      ]
+    },
+
+    "summer": {
+      "name_hi": "ग्रीष्मकालीन मक्का",
+      "main_risk": [
+        "अधिक तापमान",
+        "मिट्टी में नमी की कमी",
+        "सिंचाई अंतराल",
+        "परागण के समय heat stress"
+      ],
+      "management_priority": [
+        "नियमित सिंचाई",
+        "critical growth stages पर नमी बनाए रखना",
+        "अत्यधिक तापमान में crop stress monitoring"
+      ]
+    }
+  },
+
+  "crop_stages": [
+    {
+      "stage_id": "S1",
+      "name": "Germination",
+      "name_hi": "अंकुरण",
+      "approx_days": "0-5"
+    },
+    {
+      "stage_id": "S2",
+      "name": "Emergence",
+      "name_hi": "अंकुर निकलना",
+      "approx_days": "5-10"
+    },
+    {
+      "stage_id": "S3",
+      "name": "Early Vegetative",
+      "name_hi": "प्रारंभिक वानस्पतिक अवस्था",
+      "approx_days": "10-25"
+    },
+    {
+      "stage_id": "S4",
+      "name": "Vegetative",
+      "name_hi": "वानस्पतिक अवस्था",
+      "approx_days": "25-40"
+    },
+    {
+      "stage_id": "S5",
+      "name": "Knee High",
+      "name_hi": "घुटने तक की अवस्था",
+      "approx_days": "35-50"
+    },
+    {
+      "stage_id": "S6",
+      "name": "Tasseling",
+      "name_hi": "नर पुष्प निकलने की अवस्था",
+      "approx_days": "45-65"
+    },
+    {
+      "stage_id": "S7",
+      "name": "Silking",
+      "name_hi": "रेशे निकलने की अवस्था",
+      "approx_days": "50-70"
+    },
+    {
+      "stage_id": "S8",
+      "name": "Grain Filling",
+      "name_hi": "दाना भरने की अवस्था",
+      "approx_days": "65-90"
+    },
+    {
+      "stage_id": "S9",
+      "name": "Physiological Maturity",
+      "name_hi": "शारीरिक परिपक्वता",
+      "approx_days": "90-120+"
+    }
+  ],
+
+  "bihar_varieties": [
+    {
+      "name": "Sabour Shankar Makka-1",
+      "type": "Hybrid",
+      "season": "Kharif",
+      "maturity_days": 75,
+      "yield_potential_q_per_ha": 60,
+      "special_features": [
+        "कम अवधि",
+        "जलभराव के तनाव से बचने में उपयोगी",
+        "खरीफ के लिए उपयुक्त"
+      ],
+      "source": "Bihar Agricultural University, Sabour"
+    },
+    {
+      "name": "Sabour Shankar Makka-2",
+      "type": "Hybrid",
+      "season": "Spring",
+      "yield_potential_q_per_ha": "70-72",
+      "special_features": [
+        "उच्च तापमान वाली स्थिति के लिए उपयुक्त"
+      ],
+      "source": "Bihar Agricultural University, Sabour"
+    },
+    {
+      "name": "DHM-117",
+      "type": "Hybrid",
+      "season": "Rabi/Kharif",
+      "yield_potential_q_per_ha": {
+        "rabi": 96,
+        "kharif": 52
+      },
+      "special_features": [
+        "गिरने के प्रति सहनशीलता",
+        "रबी और खरीफ दोनों में उपयोग"
+      ],
+      "source": "Bihar Agricultural University, Sabour"
+    },
+    {
+      "name": "Sabour Kharif Makka-1",
+      "code": "BRM17-4",
+      "type": "Hybrid",
+      "season": "Kharif",
+      "recommended_sowing_window": "25 May - 25 June",
+      "duration_days": 92,
+      "average_grain_yield_q_per_ha": 74.7,
+      "yield_range_t_per_ha": "6.8-7.5",
+      "special_features": [
+        "फॉल आर्मीवर्म के प्रति प्रतिरोध",
+        "तना छेदक के प्रति मध्यम प्रतिरोध",
+        "Maydis Leaf Blight के प्रति मध्यम प्रतिरोध",
+        "Turcicum Leaf Blight के प्रति मध्यम प्रतिरोध",
+        "Banded Leaf and Sheath Blight के प्रति मध्यम प्रतिरोध",
+        "गिरने के प्रति सहनशील",
+        "सूखा सहनशील"
+      ],
+      "source": "Bihar Agricultural University, Sabour Annual Report 2024-25"
+    }
+  ],
+
+  "pests": [
+    {
+      "pest_id": "P001",
+      "name_en": "Fall Armyworm",
+      "name_hi": "फॉल आर्मीवर्म",
+      "scientific_name": "Spodoptera frugiperda",
+      "importance": "मक्का में प्रमुख कीट जोखिम",
+      "critical_stages": [
+        "Early Vegetative",
+        "Vegetative",
+        "Knee High"
+      ],
+      "favorable_conditions": [
+        "गर्म मौसम",
+        "फसल की सक्रिय वानस्पतिक वृद्धि",
+        "खेत में लगातार पौध अवशेष/मक्का की उपस्थिति"
+      ],
+      "field_symptoms": [
+        "पत्तियों में अनियमित छेद",
+        "व्हर्ल में क्षति",
+        "व्हर्ल के अंदर कीट का मल/Frass",
+        "नई पत्तियों पर चबाने के निशान",
+        "अधिक प्रकोप में पत्तियों का गंभीर नुकसान"
+      ],
+      "farmer_observation": [
+        "व्हर्ल खोलकर लार्वा देखें",
+        "फ्रास की उपस्थिति देखें",
+        "प्रभावित पौधों का प्रतिशत रिकॉर्ड करें",
+        "लार्वा की फोटो लें"
+      ],
+      "risk_logic": {
+        "stage_weight": "high",
+        "weather_weight": "medium",
+        "field_observation_weight": "very_high"
+      },
+      "management": [
+        "नियमित खेत निरीक्षण",
+        "प्रारंभिक अवस्था में प्रभावित पौधों की पहचान",
+        "अंड समूह और लार्वा की निगरानी",
+        "IPM आधारित प्रबंधन",
+        "रासायनिक नियंत्रण केवल स्थानीय कृषि सलाह एवं label recommendation के अनुसार"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "A"
+    },
+
+    {
+      "pest_id": "P002",
+      "name_en": "Stem Borer",
+      "name_hi": "तना छेदक",
+      "scientific_name": "Chilo partellus",
+      "critical_stages": [
+        "Early Vegetative",
+        "Vegetative",
+        "Knee High"
+      ],
+      "field_symptoms": [
+        "Dead Heart",
+        "पत्तियों में छेद",
+        "तने के अंदर सुरंग",
+        "पौधे का कमजोर होना",
+        "अधिक प्रकोप में पौधे का गिरना"
+      ],
+      "farmer_observation": [
+        "Dead heart वाले पौधों का प्रतिशत",
+        "तने में छेद",
+        "तने को काटकर सुरंग/लार्वा की जांच",
+        "लॉजिंग प्रतिशत"
+      ],
+      "management": [
+        "समय पर बुवाई",
+        "खेत की सफाई",
+        "फसल अवशेष का उचित प्रबंधन",
+        "नियमित निगरानी",
+        "IPM आधारित प्रबंधन"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "A/B"
+    },
+
+    {
+      "pest_id": "P003",
+      "name_en": "Aphid",
+      "name_hi": "माहू/एफिड",
+      "scientific_name": "Aphididae",
+      "critical_stages": [
+        "Vegetative",
+        "Tasseling",
+        "Silking"
+      ],
+      "field_symptoms": [
+        "पत्तियों या कोमल भागों पर छोटे कीटों की कॉलोनी",
+        "चिपचिपा Honeydew",
+        "अधिक प्रकोप पर काली फफूंद जैसी परत"
+      ],
+      "farmer_observation": [
+        "कीट कॉलोनी की उपस्थिति",
+        "प्राकृतिक शत्रुओं की संख्या",
+        "ऊपरी पत्तियों की जांच"
+      ],
+      "management": [
+        "नियमित निगरानी",
+        "प्राकृतिक शत्रुओं को सुरक्षित रखना",
+        "अनावश्यक broad-spectrum insecticide से बचना"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "B"
+    }
+  ],
+
+  "diseases": [
+    {
+      "disease_id": "D001",
+      "name_en": "Maydis Leaf Blight",
+      "name_hi": "मक्का पत्ती झुलसा",
+      "scientific_name": "Bipolaris maydis",
+      "critical_stages": [
+        "Vegetative",
+        "Knee High",
+        "Tasseling",
+        "Silking",
+        "Grain Filling"
+      ],
+      "favorable_conditions": [
+        "अधिक आर्द्रता",
+        "पत्तियों का लंबे समय तक गीला रहना",
+        "लगातार बारिश"
+      ],
+      "symptoms": [
+        "पत्तियों पर भूरे/धूसर लंबे धब्बे",
+        "धब्बों का धीरे-धीरे बढ़ना",
+        "अधिक प्रकोप में पत्ती का बड़ा हिस्सा प्रभावित"
+      ],
+      "farmer_observation": [
+        "प्रभावित पत्तियों का प्रतिशत",
+        "ऊपरी canopy में रोग की उपस्थिति",
+        "धब्बों की फोटो"
+      ],
+      "management": [
+        "प्रतिरोधी/सहनशील किस्मों का चयन",
+        "फसल अवशेष प्रबंधन",
+        "संतुलित पोषण",
+        "खेत में उचित वायु संचार",
+        "स्थानीय कृषि विशेषज्ञ की सलाह"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "A/B"
+    },
+
+    {
+      "disease_id": "D002",
+      "name_en": "Turcicum Leaf Blight",
+      "name_hi": "टर्सिकम/उत्तरी पत्ती झुलसा",
+      "scientific_name": "Exserohilum turcicum",
+      "critical_stages": [
+        "Vegetative",
+        "Tasseling",
+        "Silking",
+        "Grain Filling"
+      ],
+      "favorable_conditions": [
+        "ठंडा और नम मौसम",
+        "लंबे समय तक पत्ती पर नमी"
+      ],
+      "symptoms": [
+        "लंबे भूरे/धूसर पत्ती धब्बे",
+        "निचली पत्तियों से ऊपर की ओर फैलाव"
+      ],
+      "management": [
+        "सहनशील किस्म",
+        "फसल अवशेष प्रबंधन",
+        "संतुलित उर्वरक प्रबंधन",
+        "नियमित निगरानी"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "A/B"
+    },
+
+    {
+      "disease_id": "D003",
+      "name_en": "Downy Mildew",
+      "name_hi": "डाउनी मिल्ड्यू",
+      "critical_stages": [
+        "Seedling",
+        "Early Vegetative"
+      ],
+      "favorable_conditions": [
+        "ठंडा",
+        "नम",
+        "लगातार उच्च आर्द्रता"
+      ],
+      "symptoms": [
+        "पत्तियों पर पीली/हल्की हरी धारियां",
+        "पत्ती की निचली सतह पर फफूंद जैसी वृद्धि",
+        "पौधे की वृद्धि रुकना"
+      ],
+      "farmer_observation": [
+        "पत्ती की दोनों सतहों की जांच",
+        "प्रभावित पौधों का प्रतिशत",
+        "फोटो रिकॉर्ड"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "A/B"
+    },
+
+    {
+      "disease_id": "D004",
+      "name_en": "Stalk Rot",
+      "name_hi": "तना सड़न",
+      "critical_stages": [
+        "Silking",
+        "Grain Filling",
+        "Maturity"
+      ],
+      "risk_factors": [
+        "जलभराव",
+        "सूखे का तनाव",
+        "पोषक तत्वों का असंतुलन",
+        "तने की चोट",
+        "अधिक पौध घनत्व"
+      ],
+      "symptoms": [
+        "तने का कमजोर होना",
+        "अंदर से तने का सड़ना",
+        "पौधे का गिरना",
+        "दाना भरने में कमी"
+      ],
+      "management": [
+        "जल निकासी",
+        "संतुलित पोषण",
+        "समय पर सिंचाई",
+        "समय पर कटाई",
+        "फसल अवशेष प्रबंधन"
+      ],
+      "automatic_chemical_recommendation": false,
+      "evidence_level": "B"
+    }
+  ],
+
+  "water_management": {
+    "critical_stages": [
+      "Establishment",
+      "Tasseling",
+      "Silking",
+      "Grain Filling"
+    ],
+    "waterlogging_rule": {
+      "risk": "high",
+      "trigger": [
+        "लगातार खेत में पानी जमा होना",
+        "खराब drainage",
+        "भारी वर्षा"
+      ],
+      "action": [
+        "जल निकासी की जांच",
+        "खेत में पानी रुकने की अवधि रिकॉर्ड करें",
+        "जड़ क्षेत्र की स्थिति देखें"
+      ]
+    },
+    "drought_rule": {
+      "risk": "high",
+      "trigger": [
+        "लंबा dry spell",
+        "मिट्टी में कम नमी",
+        "पत्तियों का मुरझाना"
+      ],
+      "action": [
+        "soil moisture जांचें",
+        "critical growth stage पर सिंचाई प्राथमिकता दें"
+      ]
+    }
+  },
+
+  "nutrient_management": {
+    "nitrogen": {
+      "importance": "उच्च",
+      "rule": "मात्रा स्वतः निर्धारित न करें; soil test और स्थानीय recommendation के अनुसार विभाजित मात्रा में उपयोग करें।",
+      "deficiency_signs": [
+        "पुरानी पत्तियों का पीला होना",
+        "पौधे की वृद्धि कमजोर होना"
+      ]
+    },
+    "zinc": {
+      "importance": "उच्च",
+      "bihar_relevance": "बिहार की मिट्टी में zinc deficiency की समस्या दर्ज की गई है।",
+      "rule": "soil test/स्थानीय कृषि सलाह के आधार पर उपचार"
+    },
+    "phosphorus": {
+      "importance": "medium_high",
+      "rule": "soil test आधारित प्रबंधन"
+    }
+  },
+
+  "weather_inputs": {
+    "required": [
+      "temperature_min",
+      "temperature_max",
+      "relative_humidity",
+      "rainfall_24h",
+      "rainfall_3d",
+      "rainfall_7d",
+      "forecast_rainfall_3d",
+      "forecast_rainfall_7d"
+    ],
+    "derived_features": [
+      "heavy_rain",
+      "continuous_rain_days",
+      "dry_spell_days",
+      "heat_stress",
+      "humidity_persistence",
+      "waterlogging_probability"
+    ],
+    "policy": "मौसम केवल risk modifier है। केवल मौसम के आधार पर pest या disease की पुष्टि नहीं की जाएगी।"
+  },
+
+  "farmer_inputs": {
+    "required": [
+      "district",
+      "block",
+      "village",
+      "sowing_date",
+      "season",
+      "variety",
+      "expected_duration_days",
+      "irrigation_available",
+      "soil_type",
+      "field_water_condition"
+    ],
+    "optional": [
+      "previous_crop",
+      "fertilizer_used",
+      "last_irrigation_date",
+      "recent_pest_observation",
+      "recent_disease_observation",
+      "photo"
+    ]
+  },
+
+  "risk_engine": {
+    "score_range": "0-100",
+    "components": {
+      "weather": 25,
+      "crop_stage": 20,
+      "variety_and_sowing": 15,
+      "field_observation": 30,
+      "field_history": 10
+    },
+    "risk_levels": {
+      "0-24": "low",
+      "25-49": "medium",
+      "50-74": "high",
+      "75-100": "very_high"
+    },
+    "confidence": [
+      "low",
+      "medium",
+      "high",
+      "field_confirmed"
+    ],
+    "hard_rules": [
+      "केवल मौसम के आधार पर disease/pest diagnosis नहीं करना है।",
+      "Field observation के बिना high-confidence diagnosis नहीं देना है।",
+      "Photo/field evidence उपलब्ध होने पर confidence बढ़ाया जा सकता है।",
+      "Automatic chemical recommendation बंद रहेगी।",
+      "पहले alert → फिर field inspection → फिर possible issue → फिर expert/local recommendation।"
+    ]
+  },
+
+  "alert_template": {
+    "language": "Hindi",
+    "channels": [
+      "app",
+      "push_notification",
+      "SMS",
+      "WhatsApp"
+    ],
+    "fields": [
+      "district",
+      "crop",
+      "season",
+      "sowing_date",
+      "variety",
+      "crop_stage",
+      "risk_level",
+      "possible_issue",
+      "why",
+      "what_to_check",
+      "confidence",
+      "next_check_date"
+    ]
+  },
+
+  "example_rules": [
+    {
+      "rule_id": "MAIZE_FAW_001",
+      "condition": [
+        "crop_stage in ['Early Vegetative','Vegetative','Knee High']",
+        "whorl_damage == true",
+        "frass_observed == true"
+      ],
+      "weather_modifier": "favorable_weather_increases_risk",
+      "output": {
+        "risk": "high",
+        "message_hi": "मक्का के व्हर्ल में फॉल आर्मीवर्म का जोखिम बढ़ा हुआ है। व्हर्ल खोलकर लार्वा और फ्रास की जांच करें।"
+      }
+    },
+    {
+      "rule_id": "MAIZE_WATER_001",
+      "condition": [
+        "heavy_rain == true",
+        "field_waterlogging == true"
+      ],
+      "output": {
+        "risk": "high",
+        "message_hi": "भारी वर्षा और खेत में पानी रुकने के कारण मक्का में जलभराव का जोखिम है। जल निकासी तुरंत जांचें।"
+      }
+    },
+    {
+      "rule_id": "MAIZE_LB_001",
+      "condition": [
+        "crop_stage in ['Vegetative','Knee High','Tasseling','Silking']",
+        "humidity_persistence == true",
+        "leaf_spots_observed == true"
+      ],
+      "output": {
+        "risk": "high",
+        "message_hi": "मक्का की पत्तियों पर रोग के लक्षण और लंबे समय की नमी दर्ज हुई है। प्रभावित पत्तियों की फोटो लेकर जांच करें।"
+      }
+    }
+  ],
+
+  "bihar_districts": [
+    "Araria",
+    "Arwal",
+    "Aurangabad",
+    "Banka",
+    "Begusarai",
+    "Bhagalpur",
+    "Bhojpur",
+    "Buxar",
+    "Darbhanga",
+    "East Champaran",
+    "Gaya",
+    "Gopalganj",
+    "Jamui",
+    "Jehanabad",
+    "Kaimur",
+    "Katihar",
+    "Khagaria",
+    "Kishanganj",
+    "Lakhisarai",
+    "Madhepura",
+    "Madhubani",
+    "Munger",
+    "Muzaffarpur",
+    "Nalanda",
+    "Nawada",
+    "Patna",
+    "Purnea",
+    "Rohtas",
+    "Saharsa",
+    "Samastipur",
+    "Saran",
+    "Sheikhpura",
+    "Sheohar",
+    "Sitamarhi",
+    "Siwan",
+    "Supaul",
+    "Vaishali",
+    "West Champaran"
+  ],
+
+  "validation": {
+    "required_field_records": [
+      "district",
+      "block",
+      "village",
+      "season",
+      "variety",
+      "sowing_date",
+      "crop_stage",
+      "weather_snapshot",
+      "field_observation",
+      "photo",
+      "expert_confirmation",
+      "final_outcome"
+    ],
+    "metrics": [
+      "precision",
+      "recall",
+      "F1_score",
+      "false_alert_rate",
+      "missed_alert_rate",
+      "calibration_error"
+    ],
+    "policy": "जिला, मौसम, किस्म और वास्तविक field observations मिलने के बाद ही risk weights को Bihar-specific field data से calibrate किया जाएगा।"
+  },
+
+  "source_registry": [
+    {
+      "source": "Bihar Directorate of Economics and Statistics",
+      "use": [
+        "राज्य उत्पादन",
+        "उत्पादकता"
+      ]
+    },
+    {
+      "source": "Bihar Agricultural University, Sabour",
+      "use": [
+        "बिहार में विकसित maize hybrids",
+        "variety characteristics",
+        "yield potential",
+        "season suitability"
+      ]
+    },
+    {
+      "source": "ICAR",
+      "use": [
+        "maize agronomy",
+        "pest management",
+        "fall armyworm",
+        "Bihar crop profile"
+      ]
+    },
+    {
+      "source": "ICAR-CRIDA / KVK contingency resources",
+      "use": [
+        "जिला आधारित मौसम जोखिम",
+        "सूखा",
+        "बाढ़",
+        "जलभराव",
+        "फसल contingency"
+      ]
+    }
+  ],
+
+  "evidence_policy": {
+    "A": "सरकारी/ICAR/BAU या अन्य authoritative agricultural source से मजबूत evidence",
+    "B": "विश्वसनीय कृषि अनुसंधान/extension evidence",
+    "C": "स्थानीय field validation आवश्यक",
+    "D": "केवल provisional rule; production decision के लिए उपयोग नहीं"
+  },
+
+  "safety": {
+    "diagnosis_policy": "AI केवल संभावित जोखिम/समस्या बताएगा, निश्चित रोग निदान नहीं।",
+    "chemical_policy": "स्वचालित pesticide prescription नहीं।",
+    "expert_escalation": true,
+    "photo_confirmation_preferred": true
+  }
+}
