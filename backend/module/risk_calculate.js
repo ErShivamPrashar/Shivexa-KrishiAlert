@@ -1,4 +1,4 @@
-const data = require("../data/dhan_bihar.json");
+const data = require("../data/gehu_bihar.json");
 const weather = require("./wheather_api");
 
 
@@ -47,7 +47,7 @@ last72Rain = Number(last72Rain.toFixed(1));
     // const temp = api.main.temp;
     // const humidity = api.main.humidity;
     // const wind = Math.round(api.wind.speed*3.6);
-    const cropStage = 80;
+    const cropStage = 20;
 
 // console.log(wind);
 

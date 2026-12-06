@@ -1,1146 +1,1297 @@
 {
-  "metadata": {
-    "dataset_name": "KrishiAlert Bihar Wheat Production Rules",
-    "file_name": "bihar_wheat_rules_production.json",
-    "version": "1.0.0",
-    "language": "Hindi",
-    "crop": "गेहूं",
-    "state": "बिहार",
-    "district_count": 38,
-    "purpose": "बिहार में गेहूं के लिए बुवाई समय, किस्म, फसल अवस्था, मौसम, खेत की स्थिति और किसान निरीक्षण के आधार पर जोखिम चेतावनी।",
-    "production_status": "Production knowledge base",
-    "important_note": "यह जोखिम चेतावनी प्रणाली है, रोग का स्वतः निदान नहीं। वास्तविक prediction accuracy field validation के बाद ही मापी जाएगी।"
-  },
-  "evidence": {
-    "state_profile": "ICAR Bihar profile: गेहूं क्षेत्र लगभग 2.1 million ha, उत्पादन लगभग 4 million tonnes और औसत productivity लगभग 1.9 tonnes/ha; प्रमुख बाधाओं में कम seed replacement, late sowing, कम mechanization और foliar blight।",
-    "official_zone": "Bihar Agriculture Department: राज्य में 4 agro-climatic zones।",
-    "district_contingency": "ICAR-CRIDA में Bihar के सभी 38 जिलों के district agriculture profiles और wheat contingency strategies उपलब्ध हैं।",
-    "evidence_policy": {
-      "A": "ICAR/सरकारी/विश्वविद्यालय की प्रत्यक्ष सिफारिश",
-      "B": "क्षेत्रीय या जिला contingency evidence",
-      "C": "सामान्य कृषि विज्ञान आधारित starting rule",
-      "D": "भविष्य के verified field data"
+  "crop": {
+    "crop_id": "wheat",
+    "crop_name": "गेहूँ",
+    "scientific_name": "Triticum aestivum",
+    "region": {
+      "state": "बिहार",
+      "pilot_district": "पूर्वी चंपारण",
+      "pilot_city": "मोतिहारी"
     }
   },
-  "agro_climatic_zones": {
-    "zone_I": {
-      "name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "districts": [
-        "West Champaran",
-        "East Champaran",
-        "Gopalganj",
-        "Siwan",
-        "Saran",
-        "Sitamarhi",
-        "Sheohar",
-        "Muzaffarpur",
-        "Vaishali",
-        "Madhubani",
-        "Darbhanga",
-        "Samastipur",
-        "Begusarai"
+  "pests": [
+    {
+      "pest_id": "wheat_aphid",
+      "name": "गेहूँ का माहू",
+      "scientific_name": "Sitobion avenae",
+      "importance": "गेहूँ का प्रमुख रस चूसने वाला कीट",
+      "affected_stage_days": {
+        "start_day": 45,
+        "end_day": 130
+      },
+      "affected_stages": [
+        "कल्ले निकलना",
+        "अधिकतम कल्ले",
+        "बूटिंग",
+        "बाली निकलना",
+        "दूधिया दाना"
+      ],
+      "symptoms": [
+        "पत्तियों और बालियों पर छोटे हरे या पीले कीट दिखाई देते हैं।",
+        "माहू पत्तियों और बालियों से रस चूसता है।",
+        "पत्तियाँ पीली और कमजोर हो सकती हैं।",
+        "अधिक प्रकोप में दानों का विकास प्रभावित हो सकता है।",
+        "पौधों पर मधुरस और चींटियाँ दिखाई दे सकती हैं।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 10,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 50,
+          "maximum": 90
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "मौसम और फसल की स्थिति के आधार पर माहू की आबादी बदलती है"
+        },
+        "field_conditions": [
+          "मौसम अनुकूल होने पर माहू की आबादी तेजी से बढ़ सकती है।",
+          "अधिक नाइट्रोजन से माहू का प्रकोप बढ़ सकता है।",
+          "बालियों पर माहू का जमाव महत्वपूर्ण है।"
+        ]
+      },
+      "economic_threshold": {
+        "vegetative_stage": "माहू की कॉलोनी बनने पर नियमित निगरानी करें और प्राकृतिक शत्रुओं की उपस्थिति देखें।",
+        "earhead_stage": "10 माहू प्रति कल्ले या 5 माहू प्रति बाली के आसपास होने पर ICAR सलाह के अनुसार निर्णय लें।"
+      },
+      "monitoring": [
+        "20 से 25 पौधों की पत्तियों और बालियों की जाँच करें।",
+        "प्रति कल्ले और प्रति बाली माहू की संख्या रिकॉर्ड करें।",
+        "लेडीबर्ड बीटल और Chrysoperla जैसे प्राकृतिक शत्रु देखें।",
+        "खेत में पीले चिपचिपे ट्रैप का उपयोग निगरानी के लिए करें।"
+      ],
+      "actions": [
+        "माहू की आबादी नियमित रूप से गिनें।",
+        "अधिक नाइट्रोजन का उपयोग न करें।",
+        "प्राकृतिक शत्रुओं को नष्ट करने वाले अनावश्यक कीटनाशकों से बचें।",
+        "आर्थिक सीमा पार होने पर कृषि विशेषज्ञ से उपचार सलाह लें।"
+      ],
+      "organic_solution": [
+        "लेडीबर्ड बीटल और Chrysoperla जैसे प्राकृतिक शत्रुओं को बचाएँ।",
+        "Neem आधारित उत्पादों का उपयोग लेबल और कृषि विशेषज्ञ की सलाह के अनुसार करें।",
+        "संतुलित नाइट्रोजन प्रबंधन अपनाएँ।",
+        "खेत की नियमित निगरानी करें।"
       ]
     },
-    "zone_II": {
-      "name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "districts": [
-        "Purnea",
-        "Katihar",
-        "Saharsa",
-        "Supaul",
-        "Madhepura",
-        "Khagaria",
-        "Araria",
-        "Kishanganj"
+    {
+      "pest_id": "wheat_termite",
+      "name": "दीमक",
+      "scientific_name": "Odontotermes obesus",
+      "importance": "गेहूँ की जड़ों और पौधों को नुकसान पहुँचाने वाला प्रमुख मिट्टी का कीट",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "बुवाई",
+        "अंकुरण",
+        "पौध अवस्था",
+        "कल्ले",
+        "दाना भरना"
+      ],
+      "symptoms": [
+        "पौधे पीले और कमजोर दिखाई देते हैं।",
+        "पौधे सूखकर आसानी से मिट्टी से निकल सकते हैं।",
+        "जड़ों और तने के निचले हिस्से में नुकसान दिखाई देता है।",
+        "खेत में छोटे-छोटे सूखे पौधों के समूह बन सकते हैं।",
+        "पौधे की जड़ें या तना अंदर से क्षतिग्रस्त हो सकता है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 10,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 20,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "maximum": 35
+        },
+        "humidity_percent": {
+          "minimum": 30,
+          "maximum": 75
+        },
+        "wind_speed_kmh": {
+          "maximum": 25
+        },
+        "rainfall": {
+          "condition": "सूखी मिट्टी और नमी की कमी वाले क्षेत्रों में नुकसान बढ़ सकता है"
+        },
+        "field_conditions": [
+          "कम मिट्टी की नमी",
+          "खेत में अधूरे सड़े फसल अवशेष",
+          "दीमक की पुरानी गतिविधि",
+          "खेत के आसपास दीमक के टीले"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "गेहूँ में दीमक के लिए खेत की पिछली infestation, प्रभावित पौधों का प्रतिशत और जड़ क्षति देखकर निर्णय लें।"
+      },
+      "monitoring": [
+        "20 से 25 पौधों को हल्के से निकालकर जड़ों की जाँच करें।",
+        "सूखे और पीले पौधों का निरीक्षण करें।",
+        "तने के निचले भाग और जड़ों पर दीमक की उपस्थिति देखें।",
+        "खेत में दीमक के टीले और गतिविधि देखें।"
+      ],
+      "actions": [
+        "बुवाई के समय खेत की पुरानी फसल के अवशेषों का उचित प्रबंधन करें।",
+        "खेत में नमी की स्थिति बनाए रखें।",
+        "क्षतिग्रस्त पौधों की जड़ और तने की जाँच करें।",
+        "दीमक की पुष्टि होने पर स्थानीय कृषि विशेषज्ञ से नियंत्रण सलाह लें।"
+      ],
+      "organic_solution": [
+        "अच्छी तरह सड़ी हुई गोबर खाद का उपयोग करें।",
+        "Trichoderma आधारित उत्पादों का उपयोग लेबल के अनुसार करें।",
+        "फसल अवशेषों का उचित प्रबंधन करें।",
+        "मिट्टी की नमी और खेत की स्वच्छता बनाए रखें।"
       ]
     },
-    "zone_IIIA": {
-      "name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "districts": [
-        "Sheikhpura",
-        "Munger",
-        "Jamui",
-        "Lakhisarai",
-        "Bhagalpur",
-        "Banka"
+    {
+      "pest_id": "wheat_armyworm",
+      "name": "आर्मीवर्म / कटुआ कीट",
+      "scientific_name": "Mythimna separata",
+      "importance": "गेहूँ की पत्तियों और पौधों को काटने वाला कीट",
+      "affected_stage_days": {
+        "start_day": 25,
+        "end_day": 115
+      },
+      "affected_stages": [
+        "पौध अवस्था",
+        "कल्ले निकलना",
+        "अधिकतम कल्ले",
+        "तना बढ़ना"
+      ],
+      "symptoms": [
+        "पत्तियों पर अनियमित कटे हुए हिस्से दिखाई देते हैं।",
+        "पत्तियाँ खाई हुई और क्षतिग्रस्त होती हैं।",
+        "इल्ली पत्तियों पर या पौधों के आसपास दिखाई दे सकती है।",
+        "अधिक प्रकोप में पौधों की पत्तियाँ तेजी से नष्ट हो सकती हैं।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 18,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "बारिश और मौसम के बदलाव के बाद खेत में लार्वा की निगरानी करें"
+        },
+        "field_conditions": [
+          "खेत में घास और खरपतवार",
+          "पत्तियों पर इल्लियों की उपस्थिति",
+          "अधिक पौध अवशेष"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "इल्ली की संख्या, पौधों की क्षति और फसल अवस्था के आधार पर आर्थिक नुकसान का आकलन करें।"
+      },
+      "monitoring": [
+        "पत्तियों के नीचे और पौधों के आधार पर इल्लियाँ देखें।",
+        "20 से 25 पौधों में क्षतिग्रस्त पत्तियाँ गिनें।",
+        "रात के समय इल्ली की गतिविधि देखें।",
+        "खेत में खरपतवार और पौध अवशेषों की जाँच करें।"
+      ],
+      "actions": [
+        "खेत में खरपतवार का प्रबंधन करें।",
+        "इल्लियों की संख्या और नुकसान रिकॉर्ड करें।",
+        "प्राकृतिक शत्रुओं को बचाएँ।",
+        "अधिक प्रकोप की स्थिति में कृषि विशेषज्ञ से सलाह लें।"
+      ],
+      "organic_solution": [
+        "हाथ से इल्लियाँ एकत्र करके नष्ट करें।",
+        "Trichogramma आधारित जैव नियंत्रण विशेषज्ञ की सलाह से अपनाएँ।",
+        "Neem आधारित उपाय लेबल के अनुसार अपनाएँ।",
+        "पक्षियों और प्राकृतिक शत्रुओं के संरक्षण पर ध्यान दें।"
       ]
     },
-    "zone_IIIB": {
-      "name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "districts": [
-        "Rohtas",
-        "Bhojpur",
-        "Buxar",
-        "Kaimur",
-        "Arwal",
-        "Patna",
-        "Nalanda",
-        "Nawada",
-        "Jehanabad",
-        "Aurangabad",
-        "Gaya"
-      ]
-    }
-  },
-  "district_profiles": {
-    "West Champaran": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "East Champaran": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Gopalganj": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Siwan": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Saran": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Sitamarhi": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Sheohar": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Muzaffarpur": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Vaishali": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Madhubani": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Darbhanga": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Samastipur": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Begusarai": {
-      "agro_climatic_zone": "zone_I",
-      "zone_name": "उत्तर-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Purnea": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Katihar": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Saharsa": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Supaul": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Madhepura": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Khagaria": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Araria": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Kishanganj": {
-      "agro_climatic_zone": "zone_II",
-      "zone_name": "उत्तर-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Sheikhpura": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Munger": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Jamui": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Lakhisarai": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Bhagalpur": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Banka": {
-      "agro_climatic_zone": "zone_IIIA",
-      "zone_name": "दक्षिण-पूर्वी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Rohtas": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Bhojpur": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Buxar": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Kaimur": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Arwal": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Patna": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Nalanda": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Nawada": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Jehanabad": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Aurangabad": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    },
-    "Gaya": {
-      "agro_climatic_zone": "zone_IIIB",
-      "zone_name": "दक्षिण-पश्चिमी जलोढ़ मैदान",
-      "wheat_role": "रबी मौसम की प्रमुख फसल",
-      "documented_systems": [
-        "धान-गेहूं",
-        "मक्का-गेहूं"
-      ],
-      "production_risk_profile": [
-        "देर से बुवाई",
-        "फोलियर ब्लाइट",
-        "ताप तनाव",
-        "सिंचाई/नमी प्रबंधन"
-      ],
-      "district_contingency_available": true,
-      "evidence_level": "B",
-      "note": "जिले का अंतिम कीट/रोग भार स्थानीय KVK, कृषि विभाग और खेत सत्यापन से कैलिब्रेट किया जाना चाहिए।"
-    }
-  },
-  "crop_model": {
-    "crop_season": "रबी",
-    "normal_sowing_window": "अधिकांश मैदानी बिहार में नवंबर के आसपास; स्थानीय किस्म, धान की कटाई और नमी के अनुसार बदलता है।",
-    "sowing_classes": {
-      "timely": "क्षेत्र/किस्म की अनुशंसित अवधि में बुवाई",
-      "late": "अनुशंसित समय से स्पष्ट देरी; late-sown variety और अलग management पर विचार"
-    },
-    "stages": [
-      "germination",
-      "crown_root_initiation",
-      "tillering",
-      "jointing",
-      "booting",
-      "heading",
-      "flowering",
-      "milk",
-      "dough",
-      "maturity"
-    ],
-    "critical_stage": "क्राउन रूट इनिशिएशन (CRI) पर पर्याप्त नमी अत्यंत महत्वपूर्ण है।",
-    "stage_policy": "सिर्फ calendar date से stage तय न करें; sowing_date + variety_duration + weather/field observation का उपयोग करें।"
-  },
-  "varieties": {
-    "timely_sown_irrigated": {
-      "K_0307": {
-        "name_hi": "K 0307",
-        "evidence_level": "A"
+    {
+      "pest_id": "wheat_american_bollworm",
+      "name": "अमेरिकन सुंडी",
+      "scientific_name": "Helicoverpa armigera",
+      "importance": "बहुभक्षी कीट जो गेहूँ में भी नुकसान कर सकता है",
+      "affected_stage_days": {
+        "start_day": 45,
+        "end_day": 130
       },
-      "HD_2733": {
-        "name_hi": "HD 2733",
-        "evidence_level": "A"
-      },
-      "HD_2824": {
-        "name_hi": "HD 2824",
-        "evidence_level": "A"
-      },
-      "HP_1761": {
-        "name_hi": "HP 1761",
-        "evidence_level": "A"
-      },
-      "PBW_443": {
-        "name_hi": "PBW 443",
-        "evidence_level": "A"
-      },
-      "HUW_468": {
-        "name_hi": "HUW 468",
-        "evidence_level": "A"
-      },
-      "K_9107": {
-        "name_hi": "K 9107",
-        "evidence_level": "A"
-      },
-      "NW_1012": {
-        "name_hi": "NW 1012",
-        "evidence_level": "A"
-      }
-    },
-    "additional_regionally_relevant": {
-      "DBW_187": {
-        "name_hi": "DBW 187",
-        "note": "NEPZ में timely-sown irrigated conditions के लिए ICAR द्वारा अनुशंसित।",
-        "evidence_level": "A"
-      },
-      "HD_3226": {
-        "name_hi": "HD 3226",
-        "note": "NEPZ सहित timely-sown irrigated conditions में उपयोग; रोगों के प्रति बहु-प्रतिरोध का ICAR उल्लेख।",
-        "evidence_level": "A"
-      }
-    },
-    "variety_duration_policy": "किस्म की आधिकारिक maturity अवधि उपलब्ध होने पर वही उपयोग करें; अनुमानित अवधि पर confidence कम रखें।"
-  },
-  "weather_model": {
-    "inputs": [
-      "minimum_temperature",
-      "maximum_temperature",
-      "relative_humidity",
-      "rainfall_24h",
-      "rainfall_3d",
-      "rainfall_7d",
-      "forecast_rainfall_3d",
-      "fog_hours",
-      "cloud_cover",
-      "wind_speed"
-    ],
-    "derived_features": [
-      "cold_spell",
-      "heat_stress",
-      "fog_persistence",
-      "excess_rain",
-      "waterlogging",
-      "dry_spell",
-      "humidity_persistence"
-    ],
-    "policy": "मौसम केवल risk modifier है; disease confirmation के लिए field symptoms/inspection जरूरी है।"
-  },
-  "pests": {
-    "aphid": {
-      "name_hi": "माहू",
-      "stages": [
-        "tillering",
-        "booting",
-        "heading",
-        "flowering",
-        "milk"
+      "affected_stages": [
+        "कल्ले",
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना",
+        "दाना भरना"
       ],
       "symptoms": [
-        "पत्तियों/बालियों पर छोटे रस चूसने वाले कीट",
-        "चिपचिपा पदार्थ और कालिख जैसी फफूंद दिखाई दे सकती है"
+        "पत्तियों पर छेद और कटी हुई सतह दिखाई देती है।",
+        "इल्लियाँ पौधों के विभिन्न भागों पर दिखाई दे सकती हैं।",
+        "बालियों और विकसित होते दानों को नुकसान हो सकता है।",
+        "अधिक प्रकोप में पौधों की वृद्धि प्रभावित होती है।"
       ],
-      "risk_factors": [
-        "मौसम अपेक्षाकृत गर्म होना",
-        "घनी फसल",
-        "अत्यधिक नत्रजन"
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 50,
+          "maximum": 85
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "मौसम की स्थिति के साथ लार्वा और वयस्क गतिविधि की निगरानी आवश्यक"
+        },
+        "field_conditions": [
+          "खेत में इल्लियों की उपस्थिति",
+          "आसपास अन्य host crops",
+          "पत्तियों और बालियों को नुकसान"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "गेहूँ में नियमित निरीक्षण और स्थानीय रूप से मान्य आर्थिक सीमा के आधार पर निर्णय लें।"
+      },
+      "monitoring": [
+        "पत्तियों और बालियों की जाँच करें।",
+        "20 से 25 पौधों में इल्ली की संख्या गिनें।",
+        "क्षतिग्रस्त पौधों का प्रतिशत रिकॉर्ड करें।",
+        "फेरोमोन ट्रैप से वयस्क पतंगों की निगरानी करें।"
       ],
-      "field_action": "पौधों और बालियों पर कीटों की नियमित गिनती करें; आर्थिक क्षति स्तर पर ही नियंत्रण निर्णय लें।",
-      "evidence_level": "A/B"
-    },
-    "termite": {
-      "name_hi": "दीमक",
-      "stages": [
-        "germination",
-        "establishment",
-        "tillering"
+      "actions": [
+        "प्रभावित पौधों का निरीक्षण करें।",
+        "खरपतवार और वैकल्पिक मेजबान का उचित प्रबंधन करें।",
+        "प्राकृतिक शत्रुओं को बचाएँ।",
+        "आर्थिक नुकसान की संभावना पर विशेषज्ञ सलाह लें।"
       ],
-      "symptoms": [
-        "पौधों का सूखना",
-        "जड़ों/तने के आधार पर क्षति"
-      ],
-      "risk_factors": [
-        "सूखी मिट्टी",
-        "कम नमी",
-        "पिछली फसल के अवशेष"
-      ],
-      "field_action": "खेत की नमी और पौधों की जड़/तना स्थिति जांचें।",
-      "evidence_level": "B"
-    },
-    "armyworm": {
-      "name_hi": "आर्मीवर्म",
-      "stages": [
-        "vegetative",
-        "tillering"
-      ],
-      "symptoms": [
-        "पत्तियों का तेजी से खाना",
-        "रात में अधिक सक्रिय लार्वा"
-      ],
-      "field_action": "शाम/रात में खेत निरीक्षण और क्षति का रिकॉर्ड रखें।",
-      "evidence_level": "B"
-    }
-  },
-  "diseases": {
-    "foliar_blight": {
-      "name_hi": "फोलियर ब्लाइट",
-      "importance": "बिहार में गेहूं उत्पादन की प्रमुख documented बाधाओं में शामिल।",
-      "stages": [
-        "tillering",
-        "jointing",
-        "booting",
-        "heading"
-      ],
-      "risk_factors": [
-        "ऊंची आर्द्रता",
-        "बार-बार अनुकूल मौसम",
-        "घनी फसल",
-        "संवेदनशील किस्म"
-      ],
-      "symptoms": [
-        "पत्तियों पर भूरे/पीले धब्बे और धीरे-धीरे पत्ती क्षेत्र का नुकसान"
-      ],
-      "field_action": "निचली और ऊपरी पत्तियों पर धब्बों का प्रतिशत रिकॉर्ड करें।",
-      "evidence_level": "A"
-    },
-    "yellow_rust": {
-      "name_hi": "पीला रतुआ",
-      "stages": [
-        "tillering",
-        "jointing",
-        "booting",
-        "heading"
-      ],
-      "risk_factors": [
-        "ठंडा और नम मौसम",
-        "लंबे समय तक पत्ती पर नमी"
-      ],
-      "symptoms": [
-        "पीले रंग की धारियों में urediniospores"
-      ],
-      "field_action": "खेत में धारियों जैसे पीले लक्षण दिखें तो फोटो/विशेषज्ञ पुष्टि कराएं।",
-      "evidence_level": "A"
-    },
-    "leaf_rust": {
-      "name_hi": "भूरा/पत्ती रतुआ",
-      "stages": [
-        "tillering",
-        "heading",
-        "grain_filling"
-      ],
-      "risk_factors": [
-        "अनुकूल तापमान",
-        "नमी"
-      ],
-      "symptoms": [
-        "नारंगी-भूरे छोटे pustules"
-      ],
-      "field_action": "पत्तियों की नियमित निगरानी और variety resistance दर्ज करें।",
-      "evidence_level": "A"
-    },
-    "powdery_mildew": {
-      "name_hi": "पाउडरी मिल्ड्यू",
-      "stages": [
-        "vegetative",
-        "tillering",
-        "booting"
-      ],
-      "risk_factors": [
-        "ठंडा मौसम",
-        "ऊंची आर्द्रता"
-      ],
-      "symptoms": [
-        "पत्तियों पर सफेद चूर्ण जैसा आवरण"
-      ],
-      "evidence_level": "A"
-    },
-    "karnal_bunt": {
-      "name_hi": "करनाल बंट",
-      "stages": [
-        "flowering",
-        "grain_development"
-      ],
-      "risk_factors": [
-        "फूल आने के आसपास अनुकूल नमी/मौसम"
-      ],
-      "symptoms": [
-        "कुछ दानों में काला चूर्ण और विशिष्ट गंध"
-      ],
-      "field_action": "संदिग्ध नमूने को विशेषज्ञ/प्रयोगशाला से सत्यापित करें।",
-      "evidence_level": "A"
-    }
-  },
-  "heat_and_cold": {
-    "terminal_heat": {
-      "name_hi": "अंतिम अवस्था की गर्मी",
-      "risk_stages": [
-        "flowering",
-        "grain_filling",
-        "maturity"
-      ],
-      "effects": [
-        "दाने भरने की अवधि कम होना",
-        "उपज में कमी"
-      ],
-      "engine_rule": "अधिकतम तापमान और flowering/grain filling overlap होने पर heat stress score बढ़ाएं।"
-    },
-    "cold_fog": {
-      "name_hi": "ठंड/कोहरा",
-      "risk_stages": [
-        "tillering",
-        "jointing"
-      ],
-      "effects": [
-        "फसल वृद्धि धीमी",
-        "कुछ रोगों के लिए अनुकूल सूक्ष्म वातावरण"
-      ],
-      "engine_rule": "लगातार ठंड/कोहरा को disease risk modifier के रूप में उपयोग करें, निदान के रूप में नहीं।"
-    }
-  },
-  "irrigation": {
-    "critical_stages": [
-      "crown_root_initiation",
-      "flowering",
-      "grain_filling"
-    ],
-    "rule": "सिंचाई उपलब्धता, मिट्टी की नमी और वर्षा को साथ देखकर irrigation alert बनाएं।",
-    "district_evidence": "कुछ Bihar district contingency plans में wheat के लिए drought/cold/frost परिस्थितियों में irrigation/mulching जैसी रणनीतियां दी गई हैं।"
-  },
-  "nutrient_rules": {
-    "nitrogen": {
-      "name_hi": "नत्रजन",
-      "rule": "अधिक नत्रजन से फसल की अधिक कोमल वृद्धि और कुछ pest/disease risk बढ़ सकता है; संतुलित मात्रा रखें।"
-    },
-    "zinc": {
-      "name_hi": "जस्ता",
-      "rule": "मिट्टी परीक्षण/फसल लक्षण के आधार पर कमी की पुष्टि करें; स्वतः high-dose recommendation न दें।"
-    },
-    "sulphur": {
-      "name_hi": "गंधक",
-      "rule": "कमी का निर्णय मिट्टी परीक्षण और स्थानीय अनुशंसा से करें।"
-    }
-  },
-  "risk_engine": {
-    "score_range": [
-      0,
-      100
-    ],
-    "components": {
-      "weather": 25,
-      "crop_stage": 20,
-      "variety_and_sowing": 15,
-      "field_observation": 30,
-      "field_history": 10
-    },
-    "levels": {
-      "low": [
-        0,
-        24
-      ],
-      "medium": [
-        25,
-        49
-      ],
-      "high": [
-        50,
-        74
-      ],
-      "very_high": [
-        75,
-        100
+      "organic_solution": [
+        "हाथ से इल्लियाँ एकत्र करें।",
+        "Neem आधारित उत्पादों का उपयोग विशेषज्ञ सलाह से करें।",
+        "Trichogramma आधारित जैव नियंत्रण अपनाने की संभावना देखें।",
+        "खेत में प्राकृतिक शत्रुओं को सुरक्षित रखें।"
       ]
     },
-    "confidence_levels": [
-      "low",
-      "medium",
-      "high",
-      "field_confirmed"
-    ],
-    "hard_rule": "मौसम अकेले disease diagnosis नहीं कर सकता।",
-    "late_sowing_rule": "देर से बुवाई की स्थिति को अलग crop calendar और variety model से score करें।"
-  },
-  "alert_system": {
-    "fields": [
-      "district",
-      "sowing_date",
-      "variety",
-      "crop_stage",
-      "risk_level",
-      "possible_issue",
-      "weather_reason",
-      "field_symptom_to_check",
-      "confidence",
-      "next_check"
-    ],
-    "language": "सरल हिंदी",
-    "automatic_chemical_recommendation": false
-  },
-  "field_validation": {
-    "required": [
-      "district",
-      "block",
-      "village",
-      "variety",
-      "sowing_date",
-      "irrigation",
-      "crop_stage",
-      "weather_snapshot",
-      "symptoms",
-      "photo_if_available",
-      "expert_confirmation",
-      "outcome"
-    ],
-    "metrics": [
-      "precision",
-      "recall",
-      "f1",
-      "false_alert_rate",
-      "missed_alert_rate",
-      "calibration_error"
-    ],
-    "goal": "जिला और किस्म-विशिष्ट rules को verified field observations से calibrate करना।"
-  },
-  "source_registry": {
-    "bihar_agriculture_department": "बिहार कृषि विभाग — 4 agro-climatic zones और wheat को प्रमुख Rabi crop के रूप में दर्शाता है।",
-    "icar_bihar_profile": "ICAR Bihar profile — wheat area, production, productivity, constraints और Bihar के लिए varieties/technology interventions।",
-    "icar_crida": "ICAR-CRIDA — Bihar के 38 districts के contingency plans और wheat response strategies।",
-    "icar_varieties": "ICAR variety resources — wheat variety characteristics/recommendations।"
-  }
+    {
+      "pest_id": "wheat_pink_stem_borer",
+      "name": "गुलाबी तना छेदक",
+      "scientific_name": "Sesamia inferens",
+      "importance": "गेहूँ का तना छेदने वाला कीट",
+      "affected_stage_days": {
+        "start_day": 20,
+        "end_day": 110
+      },
+      "affected_stages": [
+        "पौध अवस्था",
+        "प्रारंभिक कल्ले",
+        "अधिकतम कल्ले",
+        "तना बढ़ना"
+      ],
+      "symptoms": [
+        "पौधों का बीच वाला भाग सूख सकता है।",
+        "Dead heart जैसी स्थिति दिखाई दे सकती है।",
+        "तने के अंदर इल्ली या सुरंग मिल सकती है।",
+        "प्रभावित कल्लों की वृद्धि रुक सकती है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 90
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "मौसम के आधार पर जोखिम बदल सकता है"
+        },
+        "field_conditions": [
+          "तने के अंदर सुरंग",
+          "सूखे कल्ले",
+          "खेत में पुराने फसल अवशेष"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "प्रभावित कल्लों का प्रतिशत और तने में इल्ली की पुष्टि के आधार पर निर्णय लें।"
+      },
+      "monitoring": [
+        "सूखे बीच के पत्तों की जाँच करें।",
+        "प्रभावित कल्लों को निकालकर तने के अंदर देखें।",
+        "20 से 25 पौधों में dead heart की संख्या रिकॉर्ड करें।"
+      ],
+      "actions": [
+        "प्रभावित कल्लों की जाँच करें।",
+        "फसल अवशेषों का उचित प्रबंधन करें।",
+        "खेत की नियमित निगरानी करें।",
+        "कीट की पुष्टि के बाद विशेषज्ञ सलाह लें।"
+      ],
+      "organic_solution": [
+        "प्रभावित कल्लों को निकालकर नष्ट करें।",
+        "फसल अवशेषों का प्रबंधन करें।",
+        "जैव नियंत्रण के लिए परजीवी ततैया संरक्षण पर ध्यान दें।",
+        "Neem आधारित उपाय विशेषज्ञ सलाह से अपनाएँ।"
+      ]
+    },
+    {
+      "pest_id": "wheat_shoot_fly",
+      "name": "गेहूँ की शूट फ्लाई",
+      "scientific_name": "Atherigona naqvii",
+      "importance": "गेहूँ की पौध और कल्लों को नुकसान पहुँचाने वाला कीट",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 60
+      },
+      "affected_stages": [
+        "अंकुरण",
+        "पौध अवस्था",
+        "प्रारंभिक कल्ले"
+      ],
+      "symptoms": [
+        "बीच का पत्ता सूख सकता है।",
+        "पौधों की वृद्धि रुक सकती है।",
+        "प्रभावित पौधों में dead heart दिखाई दे सकता है।",
+        "पौधों की संख्या और कल्ले कम हो सकते हैं।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 50,
+          "maximum": 90
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "स्थानीय मौसम और फसल अवस्था के अनुसार निगरानी करें"
+        },
+        "field_conditions": [
+          "कमजोर पौध",
+          "पौधों के बीच खाली स्थान",
+          "सूखे बीच के पत्ते"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "Dead heart और प्रभावित पौधों के प्रतिशत का रिकॉर्ड रखें; स्थानीय सत्यापित ETL उपलब्ध होने पर उसका उपयोग करें।"
+      },
+      "monitoring": [
+        "20 से 25 पौधों की जाँच करें।",
+        "Dead heart पौधों की संख्या गिनें।",
+        "प्रभावित पौधे निकालकर तने के अंदर लार्वा देखें।"
+      ],
+      "actions": [
+        "प्रभावित पौधों की पहचान करें।",
+        "खेत में पौधों की स्थापना और वृद्धि का निरीक्षण करें।",
+        "फसल अवशेषों का प्रबंधन करें।",
+        "कीट की पुष्टि होने पर विशेषज्ञ सलाह लें।"
+      ],
+      "organic_solution": [
+        "प्रभावित पौधों को निकालें।",
+        "खेत की स्वच्छता रखें।",
+        "Neem आधारित उत्पाद स्थानीय कृषि सलाह के अनुसार अपनाएँ।",
+        "जैविक नियंत्रण और प्राकृतिक शत्रुओं को संरक्षण दें।"
+      ]
+    },
+    {
+      "pest_id": "wheat_brown_mite",
+      "name": "गेहूँ का भूरा माइट",
+      "scientific_name": "Petrobia latens",
+      "importance": "सूखे और अनुकूल परिस्थितियों में गेहूँ का महत्वपूर्ण माइट कीट",
+      "affected_stage_days": {
+        "start_day": 30,
+        "end_day": 120
+      },
+      "affected_stages": [
+        "पौध अवस्था",
+        "कल्ले",
+        "तना बढ़ना",
+        "बाली निकलना"
+      ],
+      "symptoms": [
+        "पत्तियों पर हल्के पीले या सफेद बिंदु दिखाई देते हैं।",
+        "पत्तियाँ धीरे-धीरे कांस्य या भूरी हो सकती हैं।",
+        "पत्तियों पर माइट दिखाई दे सकते हैं।",
+        "अधिक प्रकोप में पौधों की वृद्धि प्रभावित होती है।"
+      ],
+      "weightage": {
+        "temperature": 20,
+        "humidity": 10,
+        "rainfall": 15,
+        "wind_speed": 10,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 15
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 18,
+          "maximum": 32
+        },
+        "humidity_percent": {
+          "minimum": 30,
+          "maximum": 70
+        },
+        "wind_speed_kmh": {
+          "maximum": 25
+        },
+        "rainfall": {
+          "condition": "सूखी मौसम स्थिति और कम नमी में माइट की निगरानी करें"
+        },
+        "field_conditions": [
+          "सूखा मौसम",
+          "पत्तियों पर बिंदु जैसे नुकसान",
+          "पौधों में पानी की कमी"
+        ]
+      },
+      "economic_threshold": {
+        "field_condition": "माइट की संख्या, प्रभावित पत्तियों का प्रतिशत और फसल की स्थिति देखकर स्थानीय कृषि विशेषज्ञ से निर्णय लें।"
+      },
+      "monitoring": [
+        "पत्तियों की ऊपरी और निचली सतह देखें।",
+        "10 से 20 पौधों में प्रभावित पत्तियाँ रिकॉर्ड करें।",
+        "माइट की संख्या और पत्तियों का रंग रिकॉर्ड करें।"
+      ],
+      "actions": [
+        "मिट्टी में उचित नमी बनाए रखें।",
+        "पौधों में पानी की कमी से बचाएँ।",
+        "माइट की पुष्टि करें।",
+        "अनावश्यक pesticide उपयोग से बचें।"
+      ],
+      "organic_solution": [
+        "फसल में पानी की कमी न होने दें।",
+        "प्राकृतिक शत्रुओं का संरक्षण करें।",
+        "Neem आधारित उपाय विशेषज्ञ सलाह से अपनाएँ।",
+        "माइट की नियमित निगरानी करें।"
+      ]
+    }
+  ],
+  "diseases": [
+    {
+      "disease_id": "wheat_yellow_rust",
+      "name": "पीला रतुआ / स्ट्राइप रस्ट",
+      "scientific_name": "Puccinia striiformis f. sp. tritici",
+      "importance": "गेहूँ का प्रमुख रतुआ रोग",
+      "affected_stage_days": {
+        "start_day": 50,
+        "end_day": 125
+      },
+      "affected_stages": [
+        "कल्ले",
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना"
+      ],
+      "symptoms": [
+        "पत्तियों पर पीले रंग की धारियों में pustules बनते हैं।",
+        "पीले धब्बे पत्ती की लंबाई में कतारों में दिखाई देते हैं।",
+        "पत्तियाँ धीरे-धीरे सूख सकती हैं।",
+        "अधिक संक्रमण में पौधे की प्रकाश संश्लेषण क्षमता कम होती है।"
+      ],
+      "weightage": {
+        "temperature": 20,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 10,
+          "maximum": 20
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "ओस, उच्च नमी और ठंडे मौसम में संक्रमण अनुकूल हो सकता है"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 6,
+          "cool_weather": "जोखिम बढ़ा सकता है",
+          "susceptible_variety": "जोखिम बढ़ाती है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "गेहूँ में पीले रतुआ के पुष्ट लक्षण दिखाई देने पर रोग की पहचान, किस्म और रोग फैलने की स्थिति के आधार पर विशेषज्ञ से सलाह लें।"
+      },
+      "monitoring": [
+        "पत्तियों पर पीली धारियों की जाँच करें।",
+        "20 से 25 पौधों में प्रभावित पत्तियों की संख्या रिकॉर्ड करें।",
+        "ठंड, ओस और उच्च नमी के बाद निरीक्षण बढ़ाएँ।",
+        "रोग की पुष्टि के लिए फोटो या विशेषज्ञ निरीक्षण कराएँ।"
+      ],
+      "actions": [
+        "रोगग्रस्त पत्तियों की निगरानी करें।",
+        "प्रतिरोधी किस्मों का उपयोग करें।",
+        "संदिग्ध रोग की पहचान कराएँ।",
+        "रोग तेजी से फैलने पर स्थानीय कृषि विशेषज्ञ से तुरंत सलाह लें।"
+      ],
+      "organic_solution": [
+        "रतुआ प्रतिरोधी किस्मों का चयन करें।",
+        "स्वस्थ बीज और संतुलित पोषण अपनाएँ।",
+        "खेत का नियमित निरीक्षण करें।",
+        "जैविक नियंत्रण के लिए रोग की पुष्टि के बाद विशेषज्ञ सलाह लें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_brown_rust",
+      "name": "भूरा रतुआ / लीफ रस्ट",
+      "scientific_name": "Puccinia triticina",
+      "importance": "गेहूँ का प्रमुख पत्ती रतुआ रोग",
+      "affected_stage_days": {
+        "start_day": 60,
+        "end_day": 135
+      },
+      "affected_stages": [
+        "कल्ले",
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना",
+        "दाना भरना"
+      ],
+      "symptoms": [
+        "पत्तियों पर गोल या छोटे नारंगी-भूरे pustules दिखाई देते हैं।",
+        "धब्बे पत्तियों पर बिखरे हुए दिखाई देते हैं।",
+        "अधिक संक्रमण में पत्तियाँ पीली और सूखी हो सकती हैं।",
+        "ऊपरी पत्तियों के संक्रमण से दाना भरने पर प्रभाव पड़ सकता है।"
+      ],
+      "weightage": {
+        "temperature": 20,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "ओस और पत्तियों की नमी संक्रमण को अनुकूल बना सकती है"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 6,
+          "susceptible_variety": "जोखिम बढ़ाती है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "ऊपरी पत्तियों पर संक्रमण, रोग की गति और किस्म की संवेदनशीलता के आधार पर निर्णय लें।"
+      },
+      "monitoring": [
+        "पत्तियों पर नारंगी-भूरे धब्बे देखें।",
+        "फ्लैग लीफ और उसके नीचे की पत्तियों का निरीक्षण करें।",
+        "20 से 25 पौधों में प्रभावित पत्तियाँ रिकॉर्ड करें।"
+      ],
+      "actions": [
+        "रोग की पहचान की पुष्टि करें।",
+        "संवेदनशील किस्मों में नियमित निरीक्षण करें।",
+        "खेत की स्थिति और रोग फैलाव रिकॉर्ड करें।",
+        "आवश्यक होने पर विशेषज्ञ की सलाह लें।"
+      ],
+      "organic_solution": [
+        "प्रतिरोधी किस्में लगाएँ।",
+        "संतुलित खाद का उपयोग करें।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "रोग की पुष्टि और विशेषज्ञ सलाह के बिना उपचार न करें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_black_rust",
+      "name": "काला रतुआ / स्टेम रस्ट",
+      "scientific_name": "Puccinia graminis f. sp. tritici",
+      "importance": "गेहूँ का गंभीर रतुआ रोग",
+      "affected_stage_days": {
+        "start_day": 75,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना",
+        "दाना भरना"
+      ],
+      "symptoms": [
+        "तने और पत्तियों पर गहरे भूरे या लाल-भूरे pustules दिखाई देते हैं।",
+        "तने पर लंबे उभरे हुए धब्बे बन सकते हैं।",
+        "अधिक संक्रमण में पत्तियाँ और तने सूख सकते हैं।",
+        "पौधे कमजोर होकर गिर सकते हैं।"
+      ],
+      "weightage": {
+        "temperature": 20,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 18,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 25
+        },
+        "rainfall": {
+          "condition": "अनुकूल तापमान, ओस और नमी संक्रमण को बढ़ावा दे सकती है"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 6,
+          "susceptible_variety": "जोखिम बढ़ाती है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "तने पर रतुआ की पुष्टि होने पर तुरंत रोग फैलाव और किस्म की संवेदनशीलता का आकलन करें।"
+      },
+      "monitoring": [
+        "तने और पत्तियों पर गहरे रंग के pustules देखें।",
+        "20 से 25 पौधों में संक्रमित तनों की संख्या रिकॉर्ड करें।",
+        "बालियाँ निकलने के समय विशेष निगरानी करें।"
+      ],
+      "actions": [
+        "संक्रमण की पुष्टि करें।",
+        "रोग फैलने की स्थिति में विशेषज्ञ से संपर्क करें।",
+        "प्रतिरोधी किस्मों को प्राथमिकता दें।",
+        "फसल की नियमित निगरानी करें।"
+      ],
+      "organic_solution": [
+        "प्रतिरोधी किस्म का चयन करें।",
+        "संतुलित पोषण रखें।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "रोग फैलने पर कृषि विशेषज्ञ से जैविक प्रबंधन की सलाह लें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_foliar_blight",
+      "name": "पत्ती झुलसा / फोलियर ब्लाइट",
+      "scientific_name": "Bipolaris sorokiniana",
+      "importance": "बिहार और पूर्वी भारत में गेहूँ की प्रमुख समस्या",
+      "affected_stage_days": {
+        "start_day": 35,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "कल्ले",
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना",
+        "दाना भरना"
+      ],
+      "symptoms": [
+        "पत्तियों पर भूरे और गहरे धब्बे दिखाई देते हैं।",
+        "धब्बे आकार में बढ़कर पत्ती के बड़े हिस्से को प्रभावित कर सकते हैं।",
+        "पत्तियाँ झुलसी हुई दिखाई देती हैं।",
+        "अधिक संक्रमण में फ्लैग लीफ सूख सकती है।",
+        "दाना भरने की क्षमता प्रभावित हो सकती है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 10,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 20,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 75,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "last_72_hours_min_mm": 5,
+          "condition": "बारिश, ओस और पत्तियों की लंबे समय तक नमी"
+        },
+        "additional_conditions": {
+          "leaf_wetness_hours_min": 6,
+          "dense_crop": "जोखिम बढ़ा सकती है",
+          "poor_soil_fertility": "रोग की गंभीरता बढ़ा सकती है",
+          "moisture_stress": "फसल को अधिक नुकसान पहुँचा सकता है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "पूर्वी भारत में फोलियर ब्लाइट के लिए रोग की गंभीरता, ऊपरी पत्तियों का संक्रमण और फसल अवस्था का मूल्यांकन करें।"
+      },
+      "monitoring": [
+        "20 से 25 पौधों की पत्तियों की जाँच करें।",
+        "फ्लैग लीफ पर धब्बों का निरीक्षण करें।",
+        "बारिश और ओस के बाद निरीक्षण बढ़ाएँ।",
+        "पत्तियों पर रोग की गंभीरता रिकॉर्ड करें।"
+      ],
+      "actions": [
+        "स्वस्थ बीज और अनुशंसित किस्मों का उपयोग करें।",
+        "संतुलित पोषण बनाए रखें।",
+        "रोग की पहचान की पुष्टि करें।",
+        "ऊपरी पत्तियों पर रोग फैलने की स्थिति में विशेषज्ञ से सलाह लें।"
+      ],
+      "organic_solution": [
+        "Trichoderma आधारित बीज उपचार स्थानीय कृषि सलाह के अनुसार करें।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "संतुलित खाद और उचित सिंचाई अपनाएँ।",
+        "रोगग्रस्त अवशेषों का उचित प्रबंधन करें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_powdery_mildew",
+      "name": "गेहूँ का चूर्णिल आसिता / पाउडरी मिल्ड्यू",
+      "scientific_name": "Blumeria graminis f. sp. tritici",
+      "importance": "गेहूँ का महत्वपूर्ण फफूंद रोग",
+      "affected_stage_days": {
+        "start_day": 35,
+        "end_day": 115
+      },
+      "affected_stages": [
+        "कल्ले",
+        "तना बढ़ना",
+        "बूटिंग",
+        "बाली निकलना"
+      ],
+      "symptoms": [
+        "पत्तियों पर सफेद पाउडर जैसी परत दिखाई देती है।",
+        "सफेद धब्बे धीरे-धीरे बड़े हो सकते हैं।",
+        "संक्रमित पत्तियाँ पीली और कमजोर हो सकती हैं।",
+        "अधिक संक्रमण में पत्तियाँ सूख सकती हैं।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 15,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 70,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "उच्च नमी और घनी फसल रोग के अनुकूल हो सकती है"
+        },
+        "additional_conditions": {
+          "dense_crop": "जोखिम बढ़ाती है",
+          "excess_nitrogen": "रोग की गंभीरता बढ़ा सकता है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "रोग की गंभीरता, फ्लैग लीफ पर संक्रमण और फसल अवस्था के आधार पर नियंत्रण का निर्णय लें।"
+      },
+      "monitoring": [
+        "पत्तियों पर सफेद पाउडर जैसी परत देखें।",
+        "20 से 25 पौधों में संक्रमण रिकॉर्ड करें।",
+        "ऊपरी पत्तियों और बूटिंग अवस्था में निरीक्षण करें।"
+      ],
+      "actions": [
+        "संक्रमण की पुष्टि करें।",
+        "अधिक नाइट्रोजन और बहुत घनी फसल से बचें।",
+        "अनुशंसित किस्मों का उपयोग करें।",
+        "अधिक संक्रमण पर विशेषज्ञ से सलाह लें।"
+      ],
+      "organic_solution": [
+        "प्रतिरोधी किस्में लगाएँ।",
+        "संतुलित पोषण रखें।",
+        "फसल की उचित दूरी बनाए रखें।",
+        "जैविक फफूंद नियंत्रण विशेषज्ञ सलाह से अपनाएँ।"
+      ]
+    },
+    {
+      "disease_id": "wheat_karnal_bunt",
+      "name": "करनाल बंट",
+      "scientific_name": "Tilletia indica",
+      "importance": "गेहूँ का बीज और दाना गुणवत्ता प्रभावित करने वाला रोग",
+      "affected_stage_days": {
+        "start_day": 90,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "बूटिंग",
+        "बाली निकलना",
+        "फूल"
+      ],
+      "symptoms": [
+        "कुछ दानों में काले पाउडर जैसे बीजाणु दिखाई देते हैं।",
+        "दाने आंशिक रूप से संक्रमित हो सकते हैं।",
+        "संक्रमित दानों से मछली जैसी दुर्गंध आ सकती है।",
+        "अनाज की गुणवत्ता और बाजार मूल्य प्रभावित हो सकता है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 10,
+        "field_observation": 15
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "बाली निकलने और फूल के समय नमी रोग के अनुकूल हो सकती है"
+        },
+        "additional_conditions": {
+          "flowering_weather": "संक्रमण के लिए महत्वपूर्ण",
+          "infected_seed": "रोग के प्रसार में भूमिका निभा सकता है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "करनाल बंट का जोखिम स्थानीय रोग इतिहास, किस्म, बीज स्रोत और फूल के समय मौसम के आधार पर आँकें।"
+      },
+      "monitoring": [
+        "बाली निकलने और फूल आने के समय निरीक्षण करें।",
+        "दाने के रंग और आकार में असामान्यता देखें।",
+        "संदिग्ध दानों की विशेषज्ञ पुष्टि कराएँ।",
+        "बीज और अनाज की गुणवत्ता की जाँच करें।"
+      ],
+      "actions": [
+        "प्रमाणित और स्वस्थ बीज का उपयोग करें।",
+        "संक्रमित बीज का उपयोग अगले मौसम में न करें।",
+        "रोग की पुष्टि विशेषज्ञ से कराएँ।",
+        "स्थानीय कृषि विभाग की सलाह के अनुसार प्रबंधन अपनाएँ।"
+      ],
+      "organic_solution": [
+        "स्वस्थ और रोगमुक्त बीज चुनें।",
+        "बीज की सफाई और चयन करें।",
+        "स्थानीय सलाह के अनुसार जैविक बीज उपचार करें।",
+        "संक्रमित दानों को बीज के रूप में उपयोग न करें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_loose_smut",
+      "name": "गेहूँ का लूज स्मट / खुला कंडुआ",
+      "scientific_name": "Ustilago tritici",
+      "importance": "गेहूँ का बीज जनित रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 130
+      },
+      "affected_stages": [
+        "बुवाई",
+        "अंकुरण",
+        "बाली निकलना",
+        "फूल"
+      ],
+      "symptoms": [
+        "बाली के दाने काले पाउडर में बदल सकते हैं।",
+        "संक्रमित बाली में दानों की जगह काला बीजाणु दिखाई देता है।",
+        "बाली का सामान्य विकास प्रभावित होता है।",
+        "संक्रमित बाली में दाने नहीं बनते।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "फूल के समय वातावरण की स्थिति संक्रमण के लिए महत्वपूर्ण होती है"
+        },
+        "additional_conditions": {
+          "infected_seed": "मुख्य जोखिम स्रोत",
+          "seed_health": "रोग प्रबंधन के लिए महत्वपूर्ण"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "बीज जनित रोग होने के कारण स्वस्थ बीज और seed treatment पर ध्यान दें; खेत में संक्रमित बालियों की पहचान करें।"
+      },
+      "monitoring": [
+        "बाली निकलने पर काली बीजाणु वाली बालियाँ देखें।",
+        "20 से 25 पौधों में संक्रमित बालियाँ रिकॉर्ड करें।",
+        "बीज के स्रोत और seed treatment का रिकॉर्ड रखें।"
+      ],
+      "actions": [
+        "प्रमाणित रोगमुक्त बीज का उपयोग करें।",
+        "बीज उपचार अपनाएँ।",
+        "संक्रमित बालियों की पहचान करें।",
+        "बीज का उपयोग करने से पहले उसकी गुणवत्ता सुनिश्चित करें।"
+      ],
+      "organic_solution": [
+        "Trichoderma viride आधारित बीज उपचार विशेषज्ञ सलाह से करें।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "संक्रमित बालियों की निगरानी करें।",
+        "बीज की सफाई और भंडारण सही रखें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_ear_cockle",
+      "name": "गेहूँ का ईयर कॉकल / बीज गांठ रोग",
+      "scientific_name": "Anguina tritici",
+      "importance": "पूर्वी भारत और बिहार में महत्वपूर्ण बीज जनित सूत्रकृमि रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "बुवाई",
+        "अंकुरण",
+        "कल्ले",
+        "बाली निकलना",
+        "दाना बनना"
+      ],
+      "symptoms": [
+        "संक्रमित दानों की जगह गांठ जैसी संरचना बन सकती है।",
+        "बालियाँ विकृत दिखाई दे सकती हैं।",
+        "दाने सामान्य आकार के नहीं बनते।",
+        "बीज में काले या भूरे रंग की गॉल दिखाई दे सकती है।",
+        "संक्रमित पौधों की वृद्धि प्रभावित हो सकती है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 15,
+          "maximum": 28
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "मौसम संक्रमण को प्रभावित कर सकता है; संक्रमित बीज मुख्य जोखिम है"
+        },
+        "additional_conditions": {
+          "infected_seed": "प्रमुख प्रसार स्रोत",
+          "seed_cleaning": "रोग प्रबंधन के लिए महत्वपूर्ण"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "संक्रमित बीज गांठों की पुष्टि होने पर बीज लॉट की सफाई और रोग प्रबंधन आवश्यक है।"
+      },
+      "monitoring": [
+        "बाली के दानों की जाँच करें।",
+        "गांठ जैसे संक्रमित दानों को पहचानें।",
+        "बीज की सफाई और स्रोत का रिकॉर्ड रखें।",
+        "संदिग्ध बीज लॉट की कृषि प्रयोगशाला से जाँच कराएँ।"
+      ],
+      "actions": [
+        "गॉल मुक्त बीज का उपयोग करें।",
+        "2 प्रतिशत नमक घोल से floatation technique विशेषज्ञ की सलाह अनुसार अपनाएँ।",
+        "फ्लोट हुए संक्रमित गॉल को अलग करके नष्ट करें।",
+        "बीज को नमक उपचार के बाद अच्छी तरह धोकर सुखाएँ।"
+      ],
+      "organic_solution": [
+        "स्वस्थ और गॉल मुक्त बीज का चयन करें।",
+        "बीज की भौतिक सफाई करें।",
+        "संक्रमित गॉल को बीज से अलग करें।",
+        "स्थानीय कृषि विशेषज्ञ से जैविक बीज उपचार की सलाह लें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_flag_smut",
+      "name": "गेहूँ का फ्लैग स्मट",
+      "scientific_name": "Urocystis agropyri",
+      "importance": "गेहूँ का बीज और मिट्टी से संबंधित फफूंद रोग",
+      "affected_stage_days": {
+        "start_day": 0,
+        "end_day": 100
+      },
+      "affected_stages": [
+        "बुवाई",
+        "अंकुरण",
+        "पौध अवस्था",
+        "कल्ले"
+      ],
+      "symptoms": [
+        "पत्तियों पर लंबी काली धारियाँ दिखाई देती हैं।",
+        "पत्ती के ऊतक फट सकते हैं।",
+        "पौधों की वृद्धि प्रभावित हो सकती है।",
+        "संक्रमित पौधे कमजोर हो सकते हैं।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 15,
+        "rainfall": 10,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 15,
+        "field_observation": 20
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 10,
+          "maximum": 25
+        },
+        "humidity_percent": {
+          "minimum": 60,
+          "maximum": 95
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "मिट्टी की नमी और बीज की स्थिति संक्रमण को प्रभावित कर सकती है"
+        },
+        "additional_conditions": {
+          "infected_seed": "जोखिम बढ़ाता है",
+          "soil_infection": "जोखिम बढ़ा सकता है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "बीज और मिट्टी के संक्रमण इतिहास तथा खेत में रोग की पुष्टि के आधार पर निर्णय लें।"
+      },
+      "monitoring": [
+        "पत्तियों पर काली लंबी धारियाँ देखें।",
+        "प्रभावित पौधों की संख्या रिकॉर्ड करें।",
+        "नर्सरी और प्रारंभिक अवस्था में निरीक्षण करें।"
+      ],
+      "actions": [
+        "स्वस्थ और प्रमाणित बीज का उपयोग करें।",
+        "बीज उपचार अपनाएँ।",
+        "संक्रमित पौधों को पहचानें।",
+        "रोग की पुष्टि विशेषज्ञ से कराएँ।"
+      ],
+      "organic_solution": [
+        "Trichoderma आधारित बीज उपचार स्थानीय सलाह से अपनाएँ।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "फसल अवशेषों का प्रबंधन करें।",
+        "बीज की स्वच्छता बनाए रखें।"
+      ]
+    },
+    {
+      "disease_id": "wheat_head_scab",
+      "name": "गेहूँ का हेड स्कैब / फ्यूजेरियम हेड ब्लाइट",
+      "scientific_name": "Fusarium graminearum",
+      "importance": "गेहूँ की बालियों और दानों को प्रभावित करने वाला रोग",
+      "affected_stage_days": {
+        "start_day": 90,
+        "end_day": 140
+      },
+      "affected_stages": [
+        "बूटिंग",
+        "बाली निकलना",
+        "फूल",
+        "दाना भरना"
+      ],
+      "symptoms": [
+        "बाली के कुछ भाग भूसे जैसे रंग के हो सकते हैं।",
+        "कुछ दाने सिकुड़े और हल्के दिखाई देते हैं।",
+        "संक्रमित बाली के हिस्से सफेद या गुलाबी फफूंद से प्रभावित हो सकते हैं।",
+        "दाने की गुणवत्ता और अंकुरण क्षमता प्रभावित हो सकती है।"
+      ],
+      "weightage": {
+        "temperature": 15,
+        "humidity": 20,
+        "rainfall": 15,
+        "wind_speed": 5,
+        "crop_stage": 20,
+        "field_conditions": 10,
+        "field_observation": 15
+      },
+      "weather_conditions": {
+        "temperature_c": {
+          "minimum": 18,
+          "maximum": 30
+        },
+        "humidity_percent": {
+          "minimum": 80,
+          "maximum": 100
+        },
+        "wind_speed_kmh": {
+          "maximum": 20
+        },
+        "rainfall": {
+          "condition": "बाली निकलने और फूल के समय लगातार बारिश रोग के अनुकूल हो सकती है"
+        },
+        "additional_conditions": {
+          "flowering_rain": "जोखिम बढ़ा सकती है",
+          "high_humidity": "जोखिम बढ़ाती है"
+        }
+      },
+      "economic_threshold": {
+        "field_condition": "फूल के समय मौसम, संक्रमित बालियों का प्रतिशत और दानों की गुणवत्ता के आधार पर जोखिम का मूल्यांकन करें।"
+      },
+      "monitoring": [
+        "बाली निकलने से दाना भरने तक बालियों की जाँच करें।",
+        "सफेद, गुलाबी या भूसे रंग के संक्रमित हिस्से देखें।",
+        "20 से 25 बालियों में संक्रमण रिकॉर्ड करें।"
+      ],
+      "actions": [
+        "स्वस्थ बीज का उपयोग करें।",
+        "फसल अवशेषों का उचित प्रबंधन करें।",
+        "फूल के समय मौसम की निगरानी करें।",
+        "संदिग्ध संक्रमण की पुष्टि विशेषज्ञ से कराएँ।"
+      ],
+      "organic_solution": [
+        "Trichoderma आधारित जैविक प्रबंधन स्थानीय सलाह से अपनाएँ।",
+        "स्वस्थ बीज का उपयोग करें।",
+        "संतुलित पोषण रखें।",
+        "संक्रमित दानों को बीज के रूप में न रखें।"
+      ]
+    }
+  ],
+  "source_metadata": [
+    {
+      "source_name": "AESA Based IPM Package for Wheat",
+      "publisher": "PPQS, Directorate of Plant Protection, Quarantine and Storage, Government of India",
+      "source_type": "सरकारी wheat IPM package",
+      "source_url": "https://ppqs.gov.in/sites/default/files/wheat.pdf"
+    },
+    {
+      "source_name": "ICAR Rabi Agro Advisory for Farmers",
+      "publisher": "ICAR",
+      "source_type": "सरकारी कृषि सलाह",
+      "source_url": "https://www.icar.gov.in/sites/default/files/2022-09/Rabi-Agro-Advisory-2021-22_0.pdf"
+    },
+    {
+      "source_name": "Wheat IPM - North Eastern Plain Zone",
+      "publisher": "Vikaspedia / Agricultural Knowledge",
+      "source_type": "पूर्वी भारत और बिहार क्षेत्रीय wheat IPM",
+      "source_url": "https://egovernance.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/cereals-and-millets/wheat?lgn=en"
+    },
+    {
+      "source_name": "ICAR-IIWBR Annual Report 2024",
+      "publisher": "ICAR-Indian Institute of Wheat and Barley Research",
+      "source_type": "गेहूँ अनुसंधान एवं रोग-कीट रिपोर्ट",
+      "source_url": "https://iiwbr.org.in/wp-content/uploads/2025/05/Annual-report-2024-English.pdf"
+    },
+    {
+      "source_name": "Wheat Crop Health Newsletter February 2023",
+      "publisher": "ICAR-IIWBR",
+      "source_type": "गेहूँ फसल स्वास्थ्य निगरानी रिपोर्ट",
+      "source_url": "https://iiwbr.org.in/wp-content/uploads/2023/09/Wheat-Crop-Health-Newsletter-Februrary-2023-final.pdf"
+    }
+  ],
+  "production_warnings": [
+    "यह JSON गेहूँ कीट और रोगों का Knowledge Base है; यह खेत का live diagnosis नहीं है।",
+    "Weather conditions जोखिम संकेतक हैं, सभी बिहार क्षेत्रों के लिए प्रमाणित disease prediction thresholds नहीं हैं।",
+    "Temperature, humidity, rainfall और wind speed की सीमाएँ मॉडल के प्रारंभिक risk indicators हैं; इनका स्थानीय field validation आवश्यक है।",
+    "Weightage KrishiAlert के आंतरिक risk model के लिए है; इसे ICAR द्वारा प्रमाणित risk score न समझें।",
+    "Aphid के लिए ICAR की उपलब्ध आर्थिक सीमा को संदर्भित किया गया है; बाकी कीटों के ETL को स्थानीय विशेषज्ञ से सत्यापित करें।",
+    "कीट या रोग का केवल मौसम से निश्चित निदान नहीं किया जा सकता।",
+    "Farmer को संभावित जोखिम दिखाएँ, निश्चित संक्रमण नहीं।",
+    "Organic solution की प्रभावशीलता, मात्रा और उपयोग स्थानीय कृषि विशेषज्ञ से सत्यापित करें।",
+    "Chemical treatment की स्वतः सिफारिश नहीं की जाती।",
+    "फोटो, खेत के लक्षण, मौसम और विशेषज्ञ पुष्टि के आधार पर Knowledge Base को अपडेट करें।",
+    "पूर्वी चंपारण के वास्तविक खेतों के डेटा से मॉडल की precision, recall और false alert rate मापें।"
+  ]
 }

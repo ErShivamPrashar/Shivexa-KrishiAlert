@@ -1,79 +1,7 @@
 const User = require("../models/user_model")
-
-
-exports.feedback = async(req,res)=>{
-  try {
-    const {name,phone,ratting,email,feedbackType, feedbackDesc} = req.body
-    const [rows] = await pool.query("select * from User where phone=?",[req.params.phone])
-   
-    if(rows){
-      await pool.query("insert into feedback (userId,name,phone,ratting,email,feedbackType, feedbackDesc) values(?,?,?,?,?,?,?)",[rows.id,name,phone,ratting,email,feedbackType, feedbackDesc])
-
-      res.json({
-        status:true,
-        message:"data added sucessfull"
-      })
-    }
-  } catch (error) {
-    console.log(error);
-    
-      res.json({
-        status:false,
-        message:"server errors"
-      })
-  }
-}
-
-
-
-exports.report = async(req,res)=>{
-  try {
-    const {fasalType,location,selectProblem,problemDesc,alertType} = req.body
-    const [rows] = await pool.query("select * from User where phone=?",[req.params.phone])
-   
-    if(rows){
-      await pool.query("insert into KisanReport (userId,fasalType,location,selectProblem,problemDesc,alertType) values(?,?,?,?,?,?)",[rows[0].id,fasalType,location,selectProblem,problemDesc,alertType])
-
-      res.json({
-        status:true,
-        message:"data added sucessfull"
-      })
-    }
-  } catch (error) {
-    console.log(error);
-    
-      res.json({
-        status:false,
-        message:"server errors"
-      })
-  }
-}
-
-
-
-exports.getreport = async(req,res)=>{
-  try {
-  
-    const [rows] = await pool.query("select * from User where phone=?",[req.params.phone])
-   
-   const [rows1] = await pool.query("select * from KisanReport")
-
-      res.json({
-        status:true,
-        message:"sucess",
-        data:rows1
-      })
-    
-  } catch (error) {
-    console.log(error);
-    
-      res.json({
-        status:false,
-        message:"server errors"
-      })
-  }
-}
-
+const Report = require("../models/report")
+const feedback = require("../models/feedback")
+const {translate} = require("../module/translator")
 
 
 exports.PostAlert = async(req,res)=>{
@@ -128,80 +56,6 @@ exports.Postkisaninput = async(req,res)=>{
 
 
 
-exports.fasalType = async (req, res) => {
-  try {
-    console.log("hlo");
-
-    const { fasalType } = req.body;
-
-    const [rows] = await pool.query(
-      "SELECT * FROM User WHERE phone = ?",
-      [req.params.phone]
-    );
-
-    if(rows.length>0){
-
-      const [rows1] = pool.query("update from ActiveFasal where UserId=?",[rows[0].id])
-         return res.json({
-        status: true,
-        message: "data update successfully",
-        data:rows1
-      });
-   
-
-    }
-    else{
-    const [rows2] =  await pool.query(
-        "INSERT INTO ActiveFasal (userId, fasalType) VALUES (?, ?)",
-        [rows[0].id, fasalType]
-      );
-
-          return res.json({
-        status: true,
-        message: "data added successfully",
-        data:rows2
-      });
-
-    }
-   
-
-  } catch (error) {
-    console.log(error);
-
-    return res.json({
-      status: false,
-      message: "server error"
-    });
-  }
-};
-
-
-exports.getfasalType = async (req, res) => {
-  try {
-
-    const [rows] = await pool.query(
-      "SELECT * FROM User WHERE phone = ?",
-      [req.params.phone]
-    );
-
-
-    const [rows1] = await pool.query("select * from ActiveFasal where userId=?"[rows[0].id])
-     return res.json({
-      status: true,
-      message: "sucess",
-      data:rows1
-    });
-
-  } catch (error) {
-    console.log(error);
-
-    return res.json({
-      status: false,
-      message: "server error"
-    });
-  }
-};
-
 
 exports.PostregisterControllers = async (req, res) => {
   try {
@@ -236,10 +90,10 @@ exports.PostregisterControllers = async (req, res) => {
         message: "Email already registered"
       });
     }
-
+        const newname = await translate(name)
     // Create user
     const register = await User.create({
-      name,
+      name:newname,
       phone,
       email,
       password
@@ -262,48 +116,306 @@ exports.PostregisterControllers = async (req, res) => {
 };
 
 
-exports.PostOTPControllers = async(req, res) => {
+// exports.PostOTPControllers = async(req, res) => {
+//   try {
+//     const {otp1,otp2,otp3,otp4,otp5,otp6} = req.body
+//     const newotp = otp1+otp2+otp3+otp4+otp5+otp6
+//     console.log(newotp);
+
+// if(!otp1 || !otp2 || !otp3 || !otp4 || !otp5 || !otp6){
+//      return res.json({
+//         status:false,
+//         message:"all fields are required"
+//       });
+
+// }
+//     if(req.session.otp!=newotp){
+//        return res.json({
+//         status:false,
+//         message:"otp not verified"
+//       });
+//     }
+
+//       const  phone =  req.session.phone 
+//   const name = req.session.name
+//    const email = req.session.email
+//    const  password = req.session.password
+  
+ 
+//    const [insert] = await pool.query(
+//       "INSERT INTO User (name, phone, email, password) VALUES (?, ?, ?, ?)",
+//       [`${usernamehex}`, name, email, password])
+    
+//       // req.session.destroy()
+
+//        return res.json({
+//         status:true,
+//         message:"user registered"
+//       });
+
+//   } catch (error) {
+//   return res.json({
+//         status:false,
+//         message:"something went wrong"
+//       });
+    
+//   }
+// };
+
+
+exports.history = async (req, res) => {
   try {
-    const {otp1,otp2,otp3,otp4,otp5,otp6} = req.body
-    const newotp = otp1+otp2+otp3+otp4+otp5+otp6
-    console.log(newotp);
+  const userId = req.params.id;
+    const user = await User.findById(userId);
+    const report = await Report.find();
+    
 
-if(!otp1 || !otp2 || !otp3 || !otp4 || !otp5 || !otp6){
-     return res.json({
-        status:false,
-        message:"all fields are required"
-      });
-
-}
-    if(req.session.otp!=newotp){
-       return res.json({
-        status:false,
-        message:"otp not verified"
+    if (!user) {
+      return res.status(404).json({
+        status: false,
+        message: "User not found"
       });
     }
 
-      const  phone =  req.session.phone 
-  const name = req.session.name
-   const email = req.session.email
-   const  password = req.session.password
-  
- 
-   const [insert] = await pool.query(
-      "INSERT INTO User (name, phone, email, password) VALUES (?, ?, ?, ?)",
-      [`${usernamehex}`, name, email, password])
-    
-      // req.session.destroy()
+    // 4. Send everything in one response
+    return res.status(200).json({
+      status: true,
+      message: "Home data fetched successfully",
+      user:user,
+      report:report.length
 
-       return res.json({
-        status:true,
-        message:"user registered"
-      });
+    });
 
   } catch (error) {
-  return res.json({
-        status:false,
-        message:"something went wrong"
-      });
-    
+    console.error("Home Controller Error:", error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong",
+      error: error.message
+    });
   }
 };
+
+
+
+
+exports.profile = async (req, res) => {
+  try {
+  const userId = req.params.id;
+    const user = await User.findById(userId);
+    const report = await Report.find();
+    
+
+    if (!user) {
+      return res.status(404).json({
+        status: false,
+        message: "User not found"
+      });
+    }
+
+    // 4. Send everything in one response
+    return res.status(200).json({
+      status: true,
+      message: "Home data fetched successfully",
+      user:user,
+      report:report.length
+
+    });
+
+  } catch (error) {
+    console.error("Home Controller Error:", error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong",
+      error: error.message
+    });
+  }
+};
+
+
+
+exports.postReport = async (req, res) => {
+  try {
+    console.log("hlo");
+const userId = req.params.id;
+    const { fasalType, alertType, selectProblem, problemDesc } = req.body;
+
+     const user = await User.findById(userId);
+    
+        if (!user) {
+          return res.status(404).json({
+            status: false,
+            message: "User not found"
+          });
+        }
+
+    // Required fields
+    if (!fasalType || !alertType || !selectProblem || !problemDesc) {
+      return res.json({
+        status: false,
+        message: "All fields are required"
+      });
+    }
+    const newproblemdesc = await translate(problemDesc)
+
+    // Create user
+    const report = await Report.create({
+      userId:userId,
+      location:user.village,
+      fasalType,
+      alertType,
+      selectProblem,
+      problemDesc:newproblemdesc
+    });
+    
+    return res.json({
+      status: true,
+      message: "Report added successfully",
+    });
+
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong"
+    });
+  }
+};
+
+
+
+exports.Report = async (req, res) => {
+  try {
+  const userId = req.params.id;
+    const user = await User.findById(userId);
+    const report = await Report.find();
+
+    if (!user) {
+      return res.status(404).json({
+        status: false,
+        message: "User not found"
+      });
+    }
+
+    // 4. Send everything in one response
+    return res.status(200).json({
+      status: true,
+      message: "report data fetched successfully",
+      report,
+      user
+    });
+
+  } catch (error) {
+    console.error("Home Controller Error:", error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong",
+      error: error.message
+    });
+  }
+};
+
+
+
+
+exports.postUpdate_profile = async (req, res) => {
+  try {
+    console.log("hlo");
+const userId = req.params.id;
+    const { name,mobile,state,distric,village } = req.body;
+
+     const user = await User.findById(userId);
+    
+        if (!user) {
+          return res.status(404).json({
+            status: false,
+            message: "User not found"
+          });
+        }
+
+    // Required fields
+    if (!name) {
+      return res.json({
+        status: false,
+        message: "All fields are required"
+      });
+    }
+
+        const newname = await translate(name)
+    const update = await User.findByIdAndUpdate(userId,{$set:{
+            name:newname,phone:mobile,state,village,city:distric
+    }},
+    {new: true},
+    )
+
+
+    return res.json({
+      success: true,
+      message: "Profile updated successfully",
+    });
+
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong"
+    });
+  }
+};
+
+
+
+exports.postfeedback = async (req, res) => {
+  try {
+    console.log("hlo");
+const userId = req.params.id;
+    const { rating, type, message, contactNumber } = req.body;
+
+     const user = await User.findById(userId);
+    
+        if (!user) {
+          return res.status(404).json({
+            status: false,
+            message: "User not found"
+          });
+        }
+
+    // Required fields
+    if (!rating || !type || !message || !contactNumber) {
+      return res.json({
+        status: false,
+        message: "All fields are required"
+      });
+    }
+
+    const newmessage = await translate(message)
+    // Create user
+    await feedback.create({
+      userId:userId,
+      rating,
+      type,
+      message:newmessage,
+      contactNumber
+    });
+
+    return res.json({
+      success: true,
+      message: "feedback successfully",
+    });
+
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      status: false,
+      message: "Something went wrong"
+    });
+  }
+};
+
+
