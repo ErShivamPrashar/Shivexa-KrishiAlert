@@ -373,6 +373,8 @@ const real_risk1 = (value, api, item, last72Rain) => {
     // RESULT
     // =================================
 
+  
+
     return {
         id: item,
 
@@ -444,6 +446,8 @@ const risk_generate = async (lat, lon) => {
     risk_data.sort(
         (a, b) => b.riskScore - a.riskScore
     );
+
+    
 
     return risk_data;
 };
