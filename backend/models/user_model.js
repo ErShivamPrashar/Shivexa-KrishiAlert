@@ -7,9 +7,10 @@ const userSchema = mongoose.Schema({
     },
 
       phone:{
-        type: Number,
-        require:true,
-        unique :true
+         type: String,
+  required: true,
+  unique: true,
+  trim: true
     },
 
       email:{
