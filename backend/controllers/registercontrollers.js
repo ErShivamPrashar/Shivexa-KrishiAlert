@@ -57,56 +57,104 @@ exports.Postkisaninput = async(req,res)=>{
 
 
 
+
 exports.PostregisterControllers = async (req, res) => {
   try {
-    console.log("hlo");
-
     const { name, phone, email, password } = req.body;
 
-    // Required fields
+    // 1. Required fields validation
     if (!name || !phone || !email || !password) {
-      return res.json({
+      return res.status(400).json({
         status: false,
         message: "All fields are required"
       });
     }
 
-    // Check phone
-    const phoneExists = await User.findOne({ phone });
+    // 2. Clean input
+    const cleanName = String(name).trim();
+    const cleanPhone = String(phone).trim();
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanPassword = String(password);
+
+    // 3. Validate mobile number
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      return res.status(400).json({
+        status: false,
+        message: "Please enter a valid 10 digit mobile number"
+      });
+    }
+
+    // 4. Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(cleanEmail)) {
+      return res.status(400).json({
+        status: false,
+        message: "Please enter a valid email address"
+      });
+    }
+
+    // 5. Check existing phone
+    const phoneExists = await User.findOne({
+      $or: [
+        { phone: cleanPhone },
+        { phone: Number(cleanPhone) }
+      ]
+    });
 
     if (phoneExists) {
-      return res.json({
+      return res.status(409).json({
         status: false,
         message: "Phone already registered"
       });
     }
 
-    // Check email
-    const emailExists = await User.findOne({ email });
+    // 6. Check existing email
+    const emailExists = await User.findOne({
+      email: cleanEmail
+    });
 
     if (emailExists) {
-      return res.json({
+      return res.status(409).json({
         status: false,
         message: "Email already registered"
       });
     }
-        const newname = await translate(name)
-    // Create user
+
+    // 7. Translate name
+    let translatedName = cleanName;
+
+    try {
+      translatedName = await translate(cleanName);
+    } catch (translationError) {
+      console.log("Translation Error:", translationError);
+    }
+
+    // 8. Create user
     const register = await User.create({
-      name:newname,
-      phone,
-      email,
-      password
+      name: translatedName,
+      phone: cleanPhone,
+      email: cleanEmail,
+      password: cleanPassword
     });
 
-    return res.json({
+    // 9. Success response
+    return res.status(201).json({
       status: true,
       message: "User registered successfully",
-        id: register._id,
+      id: register._id
     });
 
   } catch (error) {
-    console.log(error);
+    console.error("Registration Error:", error);
+
+    // Duplicate key error
+    if (error.code === 11000) {
+      return res.status(409).json({
+        status: false,
+        message: "Phone or email already registered"
+      });
+    }
 
     return res.status(500).json({
       status: false,
@@ -114,6 +162,7 @@ exports.PostregisterControllers = async (req, res) => {
     });
   }
 };
+
 
 
 // exports.PostOTPControllers = async(req, res) => {
